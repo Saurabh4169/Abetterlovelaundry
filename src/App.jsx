@@ -309,8 +309,13 @@ export function App() {
   };
 
   const handleActivateSubscription = (plan, paidVia) => {
-    setActiveSubscription({ ...plan, paidVia });
-    pushNotification('Subscribe & Save Active', `${plan.title} (${plan.discount}) is now active!`);
+    setActiveSubscription({
+      ...plan,
+      paidVia,
+      purchasedOn: '23 Dec 2026',
+      validUntil: 'Lifetime',
+    });
+    pushNotification('Membership Active', `${plan.title} (${plan.discount}) is now active!`);
   };
 
   const unreadCount = notifications.filter((n) => n.unread).length;
@@ -595,9 +600,9 @@ export function App() {
     if (subView === 'prices') return 'Price List';
     if (subView === 'schedule') return 'Schedule Pickup';
     if (subView === 'trackEnquiry') return 'Track Enquiry';
-    if (activeTab === 'packages') return 'Packages';
+    if (activeTab === 'packages') return 'Membership';
     if (activeTab === 'orders') return 'Orders';
-    if (activeTab === 'stores') return 'Locations';
+    if (activeTab === 'stores') return 'Our Store';
     if (activeTab === 'profile') return 'Profile';
     return null;
   })();

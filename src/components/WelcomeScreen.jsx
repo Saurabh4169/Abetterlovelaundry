@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Lock, Mail, ShieldCheck, Sparkles, User } from 'lucide-react';
+import { CheckCircle2, Lock, Mail, ShieldCheck, User } from 'lucide-react';
 
 export function WelcomeScreen({ onLoginSuccess, onSignUpSuccess, onGuestExplore }) {
   const [authSheet, setAuthSheet] = useState(null); // null | 'login' | 'signup'
@@ -110,36 +110,36 @@ export function WelcomeScreen({ onLoginSuccess, onSignUpSuccess, onGuestExplore 
           <path d="M0,44 Q200,-12 400,44 L400,44 L0,44 Z" fill="#FFFFFF" />
         </svg>
 
+        {/* Brand Wordmark matching Header */}
         <h1
           style={{
-            margin: '4px 0 6px',
-            fontSize: 22,
+            margin: '0 0 6px',
+            fontSize: 25,
             fontWeight: 800,
-            letterSpacing: '-0.3px',
+            letterSpacing: '-0.5px',
             color: '#0C4A6E',
+            lineHeight: 1.15,
           }}
         >
-          Abetterlovelaundry
+          Abetter<span style={{ color: '#0EA5E9' }}>love</span>
+          <span style={{ color: '#EC4899' }}>laundry</span>
         </h1>
 
         <p
           style={{
             margin: '0 0 22px',
-            fontSize: 13.5,
-            lineHeight: 1.5,
-            color: '#475569',
-            maxWidth: 290,
+            fontSize: 13,
+            lineHeight: 1.45,
+            color: '#64748B',
+            maxWidth: 260,
           }}
         >
-          <strong style={{ color: '#0284C7' }}>A Better Love For Your Laundry!!</strong>
-          <br />
-          Wash &amp; Ironing • Pick up, dry, fold &amp; deliver
-          <br />
-          Saint Petersburg, FL • +1 727-601-2317
+          Pick up, wash, dry, fold &amp; deliver — <br />
+          <strong style={{ color: '#334155', fontWeight: 700 }}>A Better Love For Your Laundry.</strong>
         </p>
 
-        {/* Pill CTA Buttons */}
-        <div style={{ width: '100%', maxWidth: 296, display: 'flex', flexDirection: 'column', gap: 11 }}>
+        {/* Sleek CTA Buttons */}
+        <div style={{ width: '100%', maxWidth: 300, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <button
             type="button"
             onClick={() => {
@@ -149,15 +149,15 @@ export function WelcomeScreen({ onLoginSuccess, onSignUpSuccess, onGuestExplore 
             }}
             style={{
               width: '100%',
-              minHeight: 48,
-              borderRadius: 999,
+              height: 46,
+              borderRadius: 14,
               border: 'none',
-              background: 'linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%)',
+              background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)',
               color: '#FFFFFF',
               fontSize: 14.5,
               fontWeight: 800,
               cursor: 'pointer',
-              boxShadow: '0 8px 20px rgba(3, 105, 161, 0.28)',
+              boxShadow: '0 8px 20px rgba(2, 132, 199, 0.28)',
             }}
           >
             Login
@@ -168,17 +168,17 @@ export function WelcomeScreen({ onLoginSuccess, onSignUpSuccess, onGuestExplore 
             onClick={() => setAuthSheet('signup')}
             style={{
               width: '100%',
-              minHeight: 48,
-              borderRadius: 999,
-              border: '1.5px solid #B9D4E8',
-              background: '#FFFFFF',
+              height: 44,
+              borderRadius: 14,
+              border: '1.5px solid #CBDCEB',
+              background: '#F8FBFE',
               color: '#0C4A6E',
-              fontSize: 14.5,
+              fontSize: 14,
               fontWeight: 700,
               cursor: 'pointer',
             }}
           >
-            Sign Up
+            Create Account
           </button>
         </div>
 
@@ -189,14 +189,14 @@ export function WelcomeScreen({ onLoginSuccess, onSignUpSuccess, onGuestExplore 
             marginTop: 14,
             background: 'transparent',
             border: 'none',
-            color: '#0369A1',
+            color: '#0284C7',
             fontSize: 12.5,
             fontWeight: 700,
             cursor: 'pointer',
             padding: '4px 10px',
           }}
         >
-          Explore as Guest →
+          Continue as Guest →
         </button>
 
         <div
@@ -207,11 +207,11 @@ export function WelcomeScreen({ onLoginSuccess, onSignUpSuccess, onGuestExplore 
             gap: 5,
             fontSize: 11,
             fontWeight: 600,
-            color: '#64748B',
+            color: '#94A3B8',
           }}
         >
-          <ShieldCheck size={13} color="#0369A1" />
-          <span>Local Service • Open Now • Saint Petersburg, FL</span>
+          <ShieldCheck size={12.5} color="#0284C7" />
+          <span>Wash &amp; Ironing · +1 727-601-2317</span>
         </div>
       </div>
 
@@ -391,9 +391,8 @@ export function WelcomeScreen({ onLoginSuccess, onSignUpSuccess, onGuestExplore 
                   />
                 </label>
 
-                <button type="submit" className="btn-primary" style={{ borderRadius: 999, marginTop: 4 }}>
-                  <Sparkles size={16} />
-                  <span>Create Account &amp; Claim 10% OFF</span>
+                <button type="submit" className="btn-primary" style={{ borderRadius: 14, marginTop: 4 }}>
+                  <span>Create Account</span>
                 </button>
               </form>
             )}

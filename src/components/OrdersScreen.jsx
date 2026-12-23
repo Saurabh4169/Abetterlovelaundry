@@ -1,16 +1,13 @@
 import { useState } from 'react';
 import {
-  CalendarClock,
   Check,
+  ChevronRight,
   ClipboardList,
   Download,
-  FileText,
-  Package,
   RefreshCw,
   Star,
   X,
   XCircle,
-  Sparkles,
 } from 'lucide-react';
 import { PICKUP_DAYS } from '../data/tumbledryData';
 
@@ -56,10 +53,10 @@ function triggerReceiptDownload(order) {
     <div class="row"><span>Order ID</span><strong>#${order.id}</strong></div>
     <div class="row"><span>Services</span><strong>${order.serviceName}</strong></div>
     <div class="row"><span>Items</span><strong>${order.itemsSummary}</strong></div>
-    <div class="row"><span>Pickup Date</span><strong>${order.dateLabel} • ${order.slot}</strong></div>
+    <div class="row"><span>Pickup</span><strong>${order.dateLabel} • ${order.slot}</strong></div>
     <div class="row"><span>Delivery</span><strong>${order.deliverySpeed || 'Standard'}</strong></div>
     <div class="row"><span>Address</span><strong>${order.addressLabel || 'Saint Petersburg, FL'}</strong></div>
-    <div class="row"><span>Payment Method</span><strong>${order.paymentMethod || 'Card'}</strong></div>
+    <div class="row"><span>Payment</span><strong>${order.paymentMethod || 'Card'}</strong></div>
     <div class="total"><span>Total Paid</span><span>${fmt(order.totalAmount)}</span></div>
     <div class="footer">
       Thank you for choosing A Better Love Laundry!<br/>
@@ -89,9 +86,8 @@ export function OrdersScreen({
   onSubmitFeedback,
 }) {
   const [statusTab, setStatusTab] = useState('pending');
-  const [expandedOrderId, setExpandedOrderId] = useState(null);
+  const [selectedOrderId, setSelectedOrderId] = useState(null);
   const [rescheduleTarget, setRescheduleTarget] = useState(null);
-  const [receiptOrder, setReceiptOrder] = useState(null);
   const [newDay, setNewDay] = useState(PICKUP_DAYS[1].label);
   const [newSlot, setNewSlot] = useState('4–6 PM');
   const [ratingDrafts, setRatingDrafts] = useState({});
@@ -99,6 +95,7 @@ export function OrdersScreen({
   const pendingOrders = orders.filter((o) => o.status === 'pending');
   const completedOrders = orders.filter((o) => o.status === 'completed');
   const visibleOrders = statusTab === 'pending' ? pendingOrders : completedOrders;
+  const selectedOrder = orders.find((o) => o.id === selectedOrderId) || null;
 
   const getDraft = (orderId) =>
     ratingDrafts[orderId] || { rating: 0, tags: [], comment: '' };
@@ -111,7 +108,7 @@ export function OrdersScreen({
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       {/* Clean Slim Tabs */}
       <div
         role="tablist"
@@ -155,510 +152,481 @@ export function OrdersScreen({
         })}
       </div>
 
-      {/* Orders List */}
+      {/* Ultra-Clean Minimal Orders List */}
       {visibleOrders.length === 0 ? (
         <div
           style={{
             background: '#FFFFFF',
-            borderRadius: 20,
+            borderRadius: 18,
             border: '1px solid var(--td-border)',
             textAlign: 'center',
             padding: '38px 18px',
           }}
         >
-          <ClipboardList size={30} color="#94A3B8" style={{ marginBottom: 8 }} />
-          <div style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--td-text)' }}>
+          <ClipboardList size={28} color="#94A3B8" style={{ marginBottom: 8 }} />
+          <div style={{ fontSize: 14, fontWeight: 700, color: '#0F2334' }}>
             {strings.noRecords}
           </div>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
-          {visibleOrders.map((order) => {
-            const draft = getDraft(order.id);
-            const progressPct = Math.min(100, Math.round((order.stage / 3) * 100));
-            const currentStageLabel = STAGES[order.stage]?.[lang] || STAGES[0][lang];
+        <div
+          style={{
+            background: '#FFFFFF',
+            borderRadius: 18,
+            border: '1px solid var(--td-border)',
+            boxShadow: '0 4px 16px rgba(12, 74, 110, 0.05)',
+            overflow: 'hidden',
+          }}
+        >
+          {visibleOrders.map((order, idx) => {
             const isCompleted = order.status === 'completed';
-            const servicePills = order.serviceName
-              ? order.serviceName.split('+').map((s) => s.trim()).filter(Boolean)
-              : ['Laundry'];
+            const progressPct = Math.min(100, Math.round(((order.stage + 1) / 4) * 100));
+            const stageLabel = isCompleted
+              ? 'Delivered'
+              : STAGES[order.stage]?.[lang] || STAGES[0][lang];
 
             return (
-              <article
+              <div
                 key={order.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setSelectedOrderId(order.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedOrderId(order.id);
+                  }
+                }}
                 style={{
-                  background: '#FFFFFF',
-                  borderRadius: 18,
-                  border: '1px solid rgba(185, 212, 232, 0.72)',
-                  boxShadow: '0 6px 20px rgba(12, 74, 110, 0.05)',
-                  padding: '14px 15px',
+                  borderBottom: idx < visibleOrders.length - 1 ? '1px solid #EEF2F6' : 'none',
+                  padding: '13px 14px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: 11,
+                  gap: 9,
+                  cursor: 'pointer',
                 }}
               >
-                {/* Row 1: ID + Status pill | Price */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                  <div
+                    style={{
+                      flex: 1,
+                      minWidth: 0,
+                      textAlign: 'left',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 3,
+                    }}
+                  >
                     <div
                       style={{
-                        width: 36,
-                        height: 36,
-                        borderRadius: 11,
-                        background: '#E0F2FE',
-                        color: '#0284C7',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
+                        fontSize: 14.5,
+                        fontWeight: 800,
+                        color: '#0F2334',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
                       }}
                     >
-                      <Package size={18} strokeWidth={2.1} />
+                      {order.serviceName}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: 14.5, fontWeight: 800, color: '#0F2334' }}>
-                        #{order.id}
-                      </span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                       <span
                         style={{
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 4,
-                          fontSize: 10.5,
+                          fontSize: 11,
                           fontWeight: 700,
-                          padding: '2px 8px',
-                          borderRadius: 99,
-                          background: isCompleted ? '#E0F2FE' : '#FDF2F8',
-                          color: isCompleted ? '#0369A1' : '#BE185D',
+                          color: isCompleted ? '#0284C7' : '#BE185D',
                         }}
                       >
                         <span
                           style={{
-                            width: 5,
-                            height: 5,
+                            width: 6,
+                            height: 6,
                             borderRadius: 99,
                             background: isCompleted ? '#0284C7' : '#EC4899',
                           }}
                         />
-                        {isCompleted ? 'Completed' : currentStageLabel}
+                        {stageLabel}
+                      </span>
+                      <span style={{ fontSize: 11.5, fontWeight: 500, color: '#64748B' }}>
+                        {order.dateLabel} · {order.slot}
                       </span>
                     </div>
                   </div>
 
-                  <div style={{ fontSize: 17, fontWeight: 800, color: '#0F2334', flexShrink: 0 }}>
-                    {fmt(order.totalAmount)}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexShrink: 0 }}>
+                    <span style={{ fontSize: 15.5, fontWeight: 800, color: '#0F2334' }}>
+                      {fmt(order.totalAmount)}
+                    </span>
+
+                    {isCompleted && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          triggerReceiptDownload(order);
+                        }}
+                        aria-label="Download receipt"
+                        title="Download Receipt"
+                        style={{
+                          width: 30,
+                          height: 30,
+                          borderRadius: 8,
+                          border: 'none',
+                          background: '#E0F2FE',
+                          color: '#0284C7',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <Download size={14} />
+                      </button>
+                    )}
+
+                    <ChevronRight size={17} color="#94A3B8" />
                   </div>
                 </div>
 
-                {/* Row 2: Single-line Items + Pickup Slot (tap to expand full list) */}
-                <button
-                  type="button"
-                  onClick={() => setExpandedOrderId(expandedOrderId === order.id ? null : order.id)}
-                  style={{
-                    width: '100%',
-                    textAlign: 'left',
-                    background: '#F6FAFD',
-                    border: 'none',
-                    borderRadius: 11,
-                    padding: '9px 11px',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 4,
-                  }}
-                >
-                  <div
-                    style={{
-                      fontSize: 12.5,
-                      fontWeight: 600,
-                      color: '#334155',
-                      whiteSpace: expandedOrderId === order.id ? 'normal' : 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                    }}
-                  >
-                    {order.itemsSummary}
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, color: '#64748B', fontWeight: 500 }}>
-                      <CalendarClock size={12.5} color="#0284C7" />
-                      {order.dateLabel} · {order.slot}
-                    </span>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: '#0284C7', flexShrink: 0 }}>
-                      {servicePills.length > 1
-                        ? `${servicePills.length} services`
-                        : servicePills[0]}
-                    </span>
-                  </div>
-                  {expandedOrderId === order.id && servicePills.length > 1 && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 4 }}>
-                      {servicePills.map((sp) => (
-                        <span
-                          key={sp}
-                          style={{
-                            fontSize: 10.5,
-                            fontWeight: 700,
-                            padding: '2px 8px',
-                            borderRadius: 99,
-                            background: '#FFFFFF',
-                            color: '#0369A1',
-                            border: '1px solid rgba(14, 165, 233, 0.25)',
-                          }}
-                        >
-                          {sp}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </button>
-
-                {/* Pending Order: Progress Tracker + Actions */}
-                {!isCompleted ? (
-                  <>
-                    <div style={{ position: 'relative', padding: '2px 0' }}>
+                {/* Connected 4-Step Progress Stepper (matching detail sheet) */}
+                {!isCompleted && (
+                  <div style={{ position: 'relative', padding: '4px 0 2px' }}>
+                    <div
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        top: 14,
+                        left: '12.5%',
+                        right: '12.5%',
+                        height: 3,
+                        borderRadius: 99,
+                        background: '#E2E8F0',
+                        zIndex: 0,
+                      }}
+                    >
                       <div
-                        aria-hidden="true"
                         style={{
-                          position: 'absolute',
-                          top: 12,
-                          left: '12.5%',
-                          right: '12.5%',
-                          height: 3,
+                          width: `${Math.min(100, Math.round((order.stage / 3) * 100))}%`,
+                          height: '100%',
                           borderRadius: 99,
-                          background: '#E2E8F0',
-                          zIndex: 0,
+                          background: 'linear-gradient(90deg, #38BDF8 0%, #0284C7 100%)',
+                          transition: 'width 0.3s ease',
                         }}
-                      >
-                        <div
-                          style={{
-                            width: `${progressPct}%`,
-                            height: '100%',
-                            borderRadius: 99,
-                            background: 'linear-gradient(90deg, #38BDF8 0%, #0284C7 100%)',
-                          }}
-                        />
-                      </div>
+                      />
+                    </div>
 
-                      <div
-                        style={{
-                          position: 'relative',
-                          zIndex: 1,
-                          display: 'grid',
-                          gridTemplateColumns: 'repeat(4, 1fr)',
-                          gap: 4,
-                        }}
-                      >
-                        {STAGES.map((st, idx) => {
-                          const done = order.stage >= idx;
-                          const current = order.stage === idx;
-                          return (
+                    <div style={{ position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)' }}>
+                      {STAGES.map((st, sIdx) => {
+                        const done = order.stage >= sIdx;
+                        const current = order.stage === sIdx;
+                        return (
+                          <div key={st.key} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5 }}>
                             <div
-                              key={st.key}
                               style={{
+                                width: 22,
+                                height: 22,
+                                borderRadius: 99,
+                                background: done ? '#0284C7' : '#FFFFFF',
+                                border: done ? '2px solid #0284C7' : '2px solid #CBD5E1',
+                                color: done ? '#FFFFFF' : '#94A3B8',
                                 display: 'flex',
-                                flexDirection: 'column',
                                 alignItems: 'center',
-                                textAlign: 'center',
-                                gap: 5,
+                                justifyContent: 'center',
+                                fontSize: 10,
+                                fontWeight: 800,
+                                boxShadow: current ? '0 0 0 4px rgba(56, 189, 248, 0.25)' : 'none',
                               }}
                             >
-                              <div
-                                style={{
-                                  width: 22,
-                                  height: 22,
-                                  borderRadius: 99,
-                                  background: done ? '#0284C7' : '#FFFFFF',
-                                  border: done ? '2px solid #0284C7' : '2px solid #CBD5E1',
-                                  color: done ? '#FFFFFF' : '#94A3B8',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  fontSize: 10,
-                                  fontWeight: 800,
-                                  boxShadow: current ? '0 0 0 4px rgba(56, 189, 248, 0.25)' : 'none',
-                                }}
-                              >
-                                {done ? <Check size={12} strokeWidth={3} /> : idx + 1}
-                              </div>
-                              <span
-                                style={{
-                                  fontSize: 10,
-                                  fontWeight: done ? 700 : 500,
-                                  color: done ? '#0F2334' : '#94A3B8',
-                                }}
-                              >
-                                {st[lang]}
-                              </span>
+                              {done ? <Check size={12} strokeWidth={3} /> : sIdx + 1}
                             </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 8 }}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setRescheduleTarget(order);
-                          setNewDay(PICKUP_DAYS[1].label);
-                          setNewSlot('4–6 PM');
-                        }}
-                        style={{
-                          minHeight: 36,
-                          borderRadius: 10,
-                          border: 'none',
-                          background: '#E0F2FE',
-                          color: '#0369A1',
-                          fontSize: 12,
-                          fontWeight: 700,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: 5,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        <RefreshCw size={13} /> Reschedule
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onCancelOrder(order.id)}
-                        style={{
-                          minHeight: 36,
-                          borderRadius: 10,
-                          border: '1px solid #FECACA',
-                          background: '#FFFFFF',
-                          color: '#DC2626',
-                          fontSize: 12,
-                          fontWeight: 700,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: 5,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        <XCircle size={13} /> Cancel
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  /* Completed Order: Receipt Actions + Rating */
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 8 }}>
-                      <button
-                        type="button"
-                        onClick={() => setReceiptOrder(order)}
-                        style={{
-                          minHeight: 36,
-                          borderRadius: 10,
-                          border: '1px solid var(--td-border-strong)',
-                          background: '#FFFFFF',
-                          color: '#0F2334',
-                          fontSize: 12,
-                          fontWeight: 700,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: 5,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        <FileText size={13.5} /> View Receipt
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => triggerReceiptDownload(order)}
-                        style={{
-                          minHeight: 36,
-                          borderRadius: 10,
-                          border: 'none',
-                          background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)',
-                          color: '#FFFFFF',
-                          fontSize: 12,
-                          fontWeight: 700,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: 5,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        <Download size={13.5} /> Download Receipt
-                      </button>
-                    </div>
-
-                    {order.rating > 0 ? (
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 2 }}>
-                        <span style={{ fontSize: 11.5, fontWeight: 700, color: '#0369A1' }}>Your Rating</span>
-                        <div style={{ display: 'flex', gap: 2 }}>
-                          {[1, 2, 3, 4, 5].map((s) => (
-                            <Star
-                              key={s}
-                              size={14}
-                              fill={s <= order.rating ? '#EC4899' : 'none'}
-                              color={s <= order.rating ? '#EC4899' : '#CBD5E1'}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    ) : (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 7, paddingTop: 2 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <span style={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>Rate experience</span>
-                          <div style={{ display: 'flex', gap: 2 }}>
-                            {[1, 2, 3, 4, 5].map((star) => (
-                              <button
-                                key={star}
-                                type="button"
-                                aria-label={`Rate ${star} stars`}
-                                onClick={() => setDraft(order.id, { rating: star })}
-                                style={{
-                                  width: 28,
-                                  height: 28,
-                                  border: 'none',
-                                  background: 'transparent',
-                                  cursor: 'pointer',
-                                  padding: 0,
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                }}
-                              >
-                                <Star
-                                  size={18}
-                                  fill={star <= draft.rating ? '#EC4899' : 'none'}
-                                  color={star <= draft.rating ? '#EC4899' : '#94A3B8'}
-                                />
-                              </button>
-                            ))}
+                            <span style={{ fontSize: 10, fontWeight: done ? 700 : 500, color: done ? '#0F2334' : '#94A3B8' }}>
+                              {st[lang]}
+                            </span>
                           </div>
-                        </div>
-
-                        {draft.rating > 0 && (
-                          <>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
-                              {FEEDBACK_TAGS.map((tag) => {
-                                const picked = draft.tags.includes(tag);
-                                return (
-                                  <button
-                                    key={tag}
-                                    type="button"
-                                    onClick={() => {
-                                      const next = picked
-                                        ? draft.tags.filter((t) => t !== tag)
-                                        : [...draft.tags, tag];
-                                      setDraft(order.id, { tags: next });
-                                    }}
-                                    style={{
-                                      minHeight: 28,
-                                      padding: '2px 9px',
-                                      borderRadius: 99,
-                                      border: picked ? '1.5px solid #0284C7' : '1px solid var(--td-border)',
-                                      background: picked ? '#E0F2FE' : '#FFFFFF',
-                                      color: picked ? '#0C4A6E' : '#64748B',
-                                      fontSize: 11,
-                                      fontWeight: 700,
-                                      cursor: 'pointer',
-                                    }}
-                                  >
-                                    {tag}
-                                  </button>
-                                );
-                              })}
-                            </div>
-                            <button
-                              type="button"
-                              className="btn-primary"
-                              style={{ minHeight: 36, fontSize: 12.5, borderRadius: 10 }}
-                              onClick={() => onSubmitFeedback(order.id, draft.rating, draft.comment, draft.tags)}
-                            >
-                              <Sparkles size={13} /> Submit Rating
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    )}
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
-              </article>
+              </div>
             );
           })}
         </div>
       )}
 
-      {/* In-App Receipt Preview Modal */}
-      {receiptOrder && (
-        <div className="sheet-backdrop" onClick={() => setReceiptOrder(null)}>
-          <div className="sheet-panel" onClick={(e) => e.stopPropagation()} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                <h2 style={{ margin: 0, fontSize: 17.5, fontWeight: 800, color: '#0C4A6E' }}>
-                  Receipt #{receiptOrder.id}
-                </h2>
-                <span style={{ fontSize: 11.5, color: '#64748B' }}>
-                  Abetterlovelaundry • Saint Petersburg, FL
-                </span>
-              </div>
-              <button
-                type="button"
-                aria-label="Close receipt"
-                onClick={() => setReceiptOrder(null)}
-                style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: 9,
-                  border: '1px solid var(--td-border)',
-                  background: '#FFFFFF',
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <X size={16} />
-              </button>
-            </div>
+      {/* Clean Order Details Bottom Sheet */}
+      {selectedOrder && (() => {
+        const isCompleted = selectedOrder.status === 'completed';
+        const progressPct = Math.min(100, Math.round((selectedOrder.stage / 3) * 100));
+        const draft = getDraft(selectedOrder.id);
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
-              {[
-                ['Status', 'Completed & Paid'],
-                ['Services', receiptOrder.serviceName],
-                ['Items', receiptOrder.itemsSummary],
-                ['Pickup', `${receiptOrder.dateLabel} · ${receiptOrder.slot}`],
-                ['Delivery', receiptOrder.deliverySpeed || 'Standard'],
-                ['Payment', receiptOrder.paymentMethod || 'Card'],
-              ].map(([k, v]) => (
-                <div
-                  key={k}
+        return (
+          <div className="sheet-backdrop" onClick={() => setSelectedOrderId(null)}>
+            <div
+              className="sheet-panel"
+              onClick={(e) => e.stopPropagation()}
+              style={{ display: 'flex', flexDirection: 'column', gap: 15 }}
+            >
+              {/* Sheet Header */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                  <h2 style={{ margin: 0, fontSize: 17.5, fontWeight: 800, color: '#0F2334' }}>
+                    Order #{selectedOrder.id}
+                  </h2>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: isCompleted ? '#0284C7' : '#BE185D' }}>
+                    {isCompleted ? 'Completed' : STAGES[selectedOrder.stage]?.[lang]}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close details"
+                  onClick={() => setSelectedOrderId(null)}
                   style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    gap: 12,
-                    paddingBottom: 7,
-                    borderBottom: '1px solid #EEF2F6',
+                    width: 34,
+                    height: 34,
+                    borderRadius: 9,
+                    border: '1px solid var(--td-border)',
+                    background: '#FFFFFF',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                   }}
                 >
-                  <span style={{ color: '#64748B', flexShrink: 0 }}>{k}</span>
-                  <strong style={{ color: '#0F2334', textAlign: 'right' }}>{v}</strong>
-                </div>
-              ))}
-              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 4, fontSize: 16.5, fontWeight: 800 }}>
-                <span>Total Paid</span>
-                <span style={{ color: '#0284C7' }}>{fmt(receiptOrder.totalAmount)}</span>
+                  <X size={16} />
+                </button>
               </div>
-            </div>
 
-            <button
-              type="button"
-              className="btn-primary"
-              style={{ width: '100%', minHeight: 42, borderRadius: 12 }}
-              onClick={() => triggerReceiptDownload(receiptOrder)}
-            >
-              <Download size={16} /> Download Receipt
-            </button>
+              {/* 4-Step Progress Rail (Pending) */}
+              {!isCompleted && (
+                <div style={{ position: 'relative', padding: '4px 0 2px' }}>
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      top: 14,
+                      left: '12.5%',
+                      right: '12.5%',
+                      height: 3,
+                      borderRadius: 99,
+                      background: '#E2E8F0',
+                      zIndex: 0,
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: `${progressPct}%`,
+                        height: '100%',
+                        borderRadius: 99,
+                        background: 'linear-gradient(90deg, #38BDF8 0%, #0284C7 100%)',
+                      }}
+                    />
+                  </div>
+                  <div style={{ position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)' }}>
+                    {STAGES.map((st, idx) => {
+                      const done = selectedOrder.stage >= idx;
+                      const current = selectedOrder.stage === idx;
+                      return (
+                        <div key={st.key} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5 }}>
+                          <div
+                            style={{
+                              width: 22,
+                              height: 22,
+                              borderRadius: 99,
+                              background: done ? '#0284C7' : '#FFFFFF',
+                              border: done ? '2px solid #0284C7' : '2px solid #CBD5E1',
+                              color: done ? '#FFFFFF' : '#94A3B8',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              fontSize: 10,
+                              fontWeight: 800,
+                              boxShadow: current ? '0 0 0 4px rgba(56, 189, 248, 0.25)' : 'none',
+                            }}
+                          >
+                            {done ? <Check size={12} strokeWidth={3} /> : idx + 1}
+                          </div>
+                          <span style={{ fontSize: 10, fontWeight: done ? 700 : 500, color: done ? '#0F2334' : '#94A3B8' }}>
+                            {st[lang]}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Order Summary Details */}
+              <div style={{ background: '#F6FAFD', borderRadius: 14, padding: '12px 13px', display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12.5 }}>
+                {[
+                  ['Services', selectedOrder.serviceName],
+                  ['Items', selectedOrder.itemsSummary],
+                  ['Pickup', `${selectedOrder.dateLabel} · ${selectedOrder.slot}`],
+                  ['Delivery', selectedOrder.deliverySpeed || 'Standard'],
+                  ['Payment', selectedOrder.paymentMethod || 'Card'],
+                ].map(([k, v]) => (
+                  <div key={k} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
+                    <span style={{ color: '#64748B', flexShrink: 0 }}>{k}</span>
+                    <strong style={{ color: '#0F2334', textAlign: 'right', lineHeight: 1.35 }}>{v}</strong>
+                  </div>
+                ))}
+                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 8, borderTop: '1px dashed #CBDCEB', fontSize: 15.5, fontWeight: 800 }}>
+                  <span>Total</span>
+                  <span style={{ color: '#0284C7' }}>{fmt(selectedOrder.totalAmount)}</span>
+                </div>
+              </div>
+
+              {/* Actions */}
+              {!isCompleted ? (
+                <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 8 }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRescheduleTarget(selectedOrder);
+                      setNewDay(PICKUP_DAYS[1].label);
+                      setNewSlot('4–6 PM');
+                      setSelectedOrderId(null);
+                    }}
+                    style={{
+                      minHeight: 40,
+                      borderRadius: 11,
+                      border: 'none',
+                      background: '#E0F2FE',
+                      color: '#0369A1',
+                      fontSize: 13,
+                      fontWeight: 700,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 6,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <RefreshCw size={14} /> Reschedule
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onCancelOrder(selectedOrder.id);
+                      setSelectedOrderId(null);
+                    }}
+                    style={{
+                      minHeight: 40,
+                      borderRadius: 11,
+                      border: '1px solid #FECACA',
+                      background: '#FFFFFF',
+                      color: '#DC2626',
+                      fontSize: 13,
+                      fontWeight: 700,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 6,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <XCircle size={14} /> Cancel
+                  </button>
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <button
+                    type="button"
+                    className="btn-primary"
+                    style={{ width: '100%', minHeight: 42, borderRadius: 12 }}
+                    onClick={() => triggerReceiptDownload(selectedOrder)}
+                  >
+                    <Download size={16} /> Download Receipt
+                  </button>
+
+                  {selectedOrder.rating > 0 ? (
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span style={{ fontSize: 12, fontWeight: 700, color: '#0369A1' }}>Your Rating</span>
+                      <div style={{ display: 'flex', gap: 2 }}>
+                        {[1, 2, 3, 4, 5].map((s) => (
+                          <Star
+                            key={s}
+                            size={15}
+                            fill={s <= selectedOrder.rating ? '#EC4899' : 'none'}
+                            color={s <= selectedOrder.rating ? '#EC4899' : '#CBD5E1'}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <span style={{ fontSize: 12.5, fontWeight: 700, color: '#334155' }}>Rate experience</span>
+                        <div style={{ display: 'flex', gap: 2 }}>
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <button
+                              key={star}
+                              type="button"
+                              onClick={() => setDraft(selectedOrder.id, { rating: star })}
+                              style={{ width: 28, height: 28, border: 'none', background: 'transparent', cursor: 'pointer', padding: 0 }}
+                            >
+                              <Star
+                                size={19}
+                                fill={star <= draft.rating ? '#EC4899' : 'none'}
+                                color={star <= draft.rating ? '#EC4899' : '#94A3B8'}
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      {draft.rating > 0 && (
+                        <>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
+                            {FEEDBACK_TAGS.map((tag) => {
+                              const picked = draft.tags.includes(tag);
+                              return (
+                                <button
+                                  key={tag}
+                                  type="button"
+                                  onClick={() => {
+                                    const next = picked
+                                      ? draft.tags.filter((t) => t !== tag)
+                                      : [...draft.tags, tag];
+                                    setDraft(selectedOrder.id, { tags: next });
+                                  }}
+                                  style={{
+                                    minHeight: 28,
+                                    padding: '2px 9px',
+                                    borderRadius: 99,
+                                    border: picked ? '1.5px solid #0284C7' : '1px solid var(--td-border)',
+                                    background: picked ? '#E0F2FE' : '#FFFFFF',
+                                    color: picked ? '#0C4A6E' : '#64748B',
+                                    fontSize: 11,
+                                    fontWeight: 700,
+                                    cursor: 'pointer',
+                                  }}
+                                >
+                                  {tag}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            style={{ minHeight: 38, borderRadius: 11 }}
+                            onClick={() => onSubmitFeedback(selectedOrder.id, draft.rating, draft.comment, draft.tags)}
+                          >
+                            Submit Rating
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Reschedule Sheet */}
       {rescheduleTarget && (

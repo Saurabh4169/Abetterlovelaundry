@@ -9,7 +9,6 @@ import {
   Plus,
   RefreshCw,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react';
 
@@ -242,7 +241,7 @@ export function TrackEnquiryScreen({
               textAlign: 'center',
             }}
           >
-            <Sparkles size={28} color="#75A812" style={{ marginBottom: 8 }} />
+            <Search size={26} color="#0284C7" style={{ marginBottom: 8 }} />
             <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--td-text)' }}>
               No matching enquiries
             </div>

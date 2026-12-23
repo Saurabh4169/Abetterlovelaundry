@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react';
 import {
-  Sparkles,
   CalendarClock,
   ChevronRight,
   ChevronLeft,
   ChevronDown,
   ShoppingBag,
   ShieldCheck,
-  Star,
   MapPin,
-  Users,
-  Download,
+  Phone,
+  Mail,
+  Clock,
   Crown,
   ArrowUpRight,
   Search,
@@ -156,12 +155,11 @@ export function HomeScreen({
 
           {/* Rich Olive-Dark Scrim for Legible Text */}
           <div
-            aria-hidden="true"
             style={{
               position: 'absolute',
               inset: 0,
               background:
-                'linear-gradient(180deg, rgba(16, 24, 12, 0.56) 0%, rgba(16, 24, 12, 0.44) 48%, rgba(16, 24, 12, 0.76) 100%)',
+                'linear-gradient(180deg, rgba(12, 42, 66, 0.56) 0%, rgba(12, 42, 66, 0.42) 48%, rgba(12, 42, 66, 0.78) 100%)',
             }}
           />
 
@@ -425,17 +423,17 @@ export function HomeScreen({
                 >
                   <div
                     style={{
-                      width: 60,
-                      height: 60,
+                      width: 52,
+                      height: 52,
                       borderRadius: 999,
                       border: isSelected
-                        ? '2px solid var(--td-lime-dark)'
-                        : '1px solid rgba(203, 213, 185, 0.55)',
+                        ? '2px solid #0284C7'
+                        : '1px solid rgba(14, 165, 233, 0.22)',
                       background: isSelected
                         ? 'linear-gradient(145deg, #E0F2FE 0%, #BAE6FD 100%)'
                         : '#F3F8FC',
                       boxShadow: isSelected
-                        ? '0 6px 16px rgba(3, 105, 161, 0.2)'
+                        ? '0 5px 14px rgba(2, 132, 199, 0.2)'
                         : 'inset 0 1px 0 rgba(255,255,255,0.9)',
                       display: 'flex',
                       alignItems: 'center',
@@ -443,7 +441,7 @@ export function HomeScreen({
                       transition: 'all 0.15s ease',
                     }}
                   >
-                    <ServiceIcon serviceId={svc.id} active={isSelected} size={28} />
+                    <ServiceIcon serviceId={svc.id} active={isSelected} size={25} />
                   </div>
                   <span
                     style={{
@@ -487,18 +485,18 @@ export function HomeScreen({
             >
               <div
                 style={{
-                  width: 60,
-                  height: 60,
+                  width: 52,
+                  height: 52,
                   borderRadius: 999,
-                  border: '1px solid rgba(203, 213, 185, 0.55)',
-                  background: '#F6F7F4',
-                  color: '#475544',
+                  border: '1px solid rgba(14, 165, 233, 0.22)',
+                  background: '#F3F8FC',
+                  color: '#0369A1',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <MoreHorizontal size={24} />
+                <MoreHorizontal size={22} />
               </div>
               <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--td-text)' }}>
                 {lang === 'hi' ? 'अधिक' : 'More'}
@@ -780,14 +778,14 @@ export function HomeScreen({
         </div>
       </section>
 
-      {/* 4 Cards Grid (2 cards per row): Row 1 = Before/After Results, Row 2 = Rate Card & Subscribe & Save */}
+      {/* 4 Cards Grid (2 cards per row): Row 1 = Before/After Results, Row 2 = Rate Card & Membership */}
       <section aria-label="Results and Quick Highlights" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 2px' }}>
-          <h2 style={{ margin: 0, fontSize: 15.5, fontWeight: 800, color: 'var(--td-text)' }}>
-            {lang === 'hi' ? 'परिणाम और ऑफ़र' : 'Real Results & Highlights'}
+          <h2 style={{ margin: 0, fontSize: 15.5, fontWeight: 800, color: '#0F2334' }}>
+            {lang === 'hi' ? 'परिणाम और ऑफ़र' : 'Real Results'}
           </h2>
-          <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--td-lime-dark)' }}>
-            {lang === 'hi' ? '99% दाग हटाने का वादा' : '99% Stain Promise'}
+          <span style={{ fontSize: 11, fontWeight: 700, color: '#0284C7' }}>
+            {lang === 'hi' ? 'वॉश व आयरनिंग' : 'Wash & Ironing'}
           </span>
         </div>
 
@@ -807,18 +805,18 @@ export function HomeScreen({
               display: 'flex',
               flexDirection: 'column',
               gap: 8,
-              border: '1px solid rgba(151, 201, 29, 0.35)',
-              background: 'linear-gradient(155deg, #FFFFFF 0%, #F5FAE9 100%)',
+              border: '1px solid rgba(14, 165, 233, 0.25)',
+              background: '#FFFFFF',
             }}
           >
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                height: 112,
+                height: 108,
                 borderRadius: 14,
                 overflow: 'hidden',
-                background: '#EEF2E8',
+                background: '#EEF5FA',
               }}
             >
               <img
@@ -826,7 +824,6 @@ export function HomeScreen({
                 alt="Before and after white shirt dry clean stain removal"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               />
-              {/* Center split line */}
               <span
                 aria-hidden="true"
                 style={{
@@ -848,7 +845,7 @@ export function HomeScreen({
                   fontWeight: 800,
                   padding: '2px 6px',
                   borderRadius: 99,
-                  background: 'rgba(24, 33, 20, 0.72)',
+                  background: 'rgba(12, 42, 66, 0.78)',
                   color: '#FFFFFF',
                   letterSpacing: '0.4px',
                 }}
@@ -864,8 +861,8 @@ export function HomeScreen({
                   fontWeight: 800,
                   padding: '2px 6px',
                   borderRadius: 99,
-                  background: '#8EC31B',
-                  color: '#182114',
+                  background: '#0284C7',
+                  color: '#FFFFFF',
                   letterSpacing: '0.4px',
                 }}
               >
@@ -874,11 +871,11 @@ export function HomeScreen({
             </div>
 
             <div style={{ padding: '0 2px' }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--td-text)', lineHeight: 1.25 }}>
-                {lang === 'hi' ? '99% दाग सफाई' : '99% Stain Care'}
+              <div style={{ fontSize: 13, fontWeight: 800, color: '#0F2334', lineHeight: 1.25 }}>
+                {lang === 'hi' ? 'शर्ट ड्राई क्लीन' : 'Crisp Stain Care'}
               </div>
-              <div style={{ fontSize: 11, color: 'var(--td-text-secondary)', marginTop: 2, lineHeight: 1.3 }}>
-                {lang === 'hi' ? 'शर्ट और सूट ड्राई क्लीन' : 'Coffee & collar marks gone'}
+              <div style={{ fontSize: 11, color: '#64748B', marginTop: 2, lineHeight: 1.3 }}>
+                {lang === 'hi' ? 'शर्ट और सूट ड्राई क्लीन' : 'Collar & coffee marks'}
               </div>
               <div
                 style={{
@@ -888,7 +885,7 @@ export function HomeScreen({
                   gap: 3,
                   fontSize: 11,
                   fontWeight: 800,
-                  color: 'var(--td-lime-dark)',
+                  color: '#0284C7',
                 }}
               >
                 <span>Dry Clean</span>
@@ -912,18 +909,18 @@ export function HomeScreen({
               display: 'flex',
               flexDirection: 'column',
               gap: 8,
-              border: '1px solid rgba(251, 176, 22, 0.4)',
-              background: 'linear-gradient(155deg, #FFFFFF 0%, #FFF9EB 100%)',
+              border: '1px solid rgba(236, 72, 153, 0.25)',
+              background: '#FFFFFF',
             }}
           >
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                height: 112,
+                height: 108,
                 borderRadius: 14,
                 overflow: 'hidden',
-                background: '#F3EFE6',
+                background: '#F5EEF3',
               }}
             >
               <img
@@ -952,7 +949,7 @@ export function HomeScreen({
                   fontWeight: 800,
                   padding: '2px 6px',
                   borderRadius: 99,
-                  background: 'rgba(24, 33, 20, 0.72)',
+                  background: 'rgba(12, 42, 66, 0.78)',
                   color: '#FFFFFF',
                   letterSpacing: '0.4px',
                 }}
@@ -968,8 +965,8 @@ export function HomeScreen({
                   fontWeight: 800,
                   padding: '2px 6px',
                   borderRadius: 99,
-                  background: '#FBB016',
-                  color: '#1F1600',
+                  background: '#EC4899',
+                  color: '#FFFFFF',
                   letterSpacing: '0.4px',
                 }}
               >
@@ -978,11 +975,11 @@ export function HomeScreen({
             </div>
 
             <div style={{ padding: '0 2px' }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--td-text)', lineHeight: 1.25 }}>
+              <div style={{ fontSize: 13, fontWeight: 800, color: '#0F2334', lineHeight: 1.25 }}>
                 {lang === 'hi' ? 'स्नीकर और शू स्पा' : 'Sneaker & Shoe Spa'}
               </div>
-              <div style={{ fontSize: 11, color: 'var(--td-text-secondary)', marginTop: 2, lineHeight: 1.3 }}>
-                {lang === 'hi' ? 'धूल व दाग से नया लुक' : 'Scuffs restored to fresh'}
+              <div style={{ fontSize: 11, color: '#64748B', marginTop: 2, lineHeight: 1.3 }}>
+                {lang === 'hi' ? 'धूल व दाग से नया लुक' : 'Scuffs restored fresh'}
               </div>
               <div
                 style={{
@@ -992,7 +989,7 @@ export function HomeScreen({
                   gap: 3,
                   fontSize: 11,
                   fontWeight: 800,
-                  color: 'var(--td-amber-dark)',
+                  color: '#BE185D',
                 }}
               >
                 <span>Shoe Care</span>
@@ -1014,56 +1011,53 @@ export function HomeScreen({
               flexDirection: 'column',
               justifyContent: 'space-between',
               gap: 10,
-              border: '1px solid rgba(251, 176, 22, 0.36)',
-              background:
-                'linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 249, 232, 0.85) 100%)',
+              border: '1px solid rgba(14, 165, 233, 0.25)',
+              background: 'linear-gradient(145deg, #FFFFFF 0%, #F0F9FF 100%)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div
                 style={{
-                  width: 38,
-                  height: 38,
-                  borderRadius: 12,
-                  background: 'linear-gradient(135deg, #FBB016 0%, #F59E0B 100%)',
-                  color: '#1F1600',
+                  width: 36,
+                  height: 36,
+                  borderRadius: 11,
+                  background: 'linear-gradient(135deg, #38BDF8 0%, #0284C7 100%)',
+                  color: '#FFFFFF',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <ShoppingBag size={18} />
+                <ShoppingBag size={17} />
               </div>
               <span
                 style={{
-                  fontSize: 10,
+                  fontSize: 9.5,
                   fontWeight: 800,
                   padding: '2px 7px',
                   borderRadius: 99,
                   background: '#FFFFFF',
-                  border: '1px solid #FDE68A',
-                  color: '#92400E',
+                  border: '1px solid rgba(14, 165, 233, 0.35)',
+                  color: '#0369A1',
                 }}
               >
-                {selectedLocation.rateBadge}
+                RATES
               </span>
             </div>
 
             <div>
-              <div style={{ fontSize: 13.5, fontWeight: 800, color: 'var(--td-text)', lineHeight: 1.25 }}>
-                {lang === 'hi' ? 'रेट कार्ड व बास्केट' : 'Rate Card & Cart'}
+              <div style={{ fontSize: 13.5, fontWeight: 800, color: '#0F2334', lineHeight: 1.25 }}>
+                {lang === 'hi' ? 'रेट कार्ड व बैग' : 'Price List & Bag'}
               </div>
-              <div style={{ fontSize: 11, color: 'var(--td-text-secondary)', marginTop: 3, lineHeight: 1.35 }}>
+              <div style={{ fontSize: 11, color: '#64748B', marginTop: 2, lineHeight: 1.35 }}>
                 {cartCount > 0
-                  ? `${cartCount} items • $${cartTotal}`
-                  : lang === 'hi'
-                    ? 'कपड़े जोड़ें और अनुमान देखें'
-                    : 'Estimate garments & wash loads'}
+                  ? `${cartCount} items · $${cartTotal}`
+                  : 'Browse items & build bag'}
               </div>
             </div>
           </button>
 
-          {/* Card 4: Subscribe & Save */}
+          {/* Card 4: Membership */}
           <button
             type="button"
             onClick={onOpenSubscribe}
@@ -1076,25 +1070,24 @@ export function HomeScreen({
               flexDirection: 'column',
               justifyContent: 'space-between',
               gap: 10,
-              border: '1px solid rgba(151, 201, 29, 0.45)',
-              background:
-                'linear-gradient(145deg, rgba(255, 253, 244, 0.95) 0%, rgba(238, 248, 214, 0.88) 100%)',
+              border: '1px solid rgba(236, 72, 153, 0.25)',
+              background: 'linear-gradient(145deg, #FFFFFF 0%, #FDF2F8 100%)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div
                 style={{
-                  width: 38,
-                  height: 38,
-                  borderRadius: 12,
-                  background: 'linear-gradient(135deg, #97C91D 0%, #5B8C11 100%)',
+                  width: 36,
+                  height: 36,
+                  borderRadius: 11,
+                  background: 'linear-gradient(135deg, #F472B6 0%, #BE185D 100%)',
                   color: '#FFFFFF',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Crown size={18} />
+                <Crown size={17} />
               </div>
               <span
                 style={{
@@ -1103,94 +1096,127 @@ export function HomeScreen({
                   padding: '2px 7px',
                   borderRadius: 99,
                   background: '#FFFFFF',
-                  border: '1px solid var(--td-lime)',
-                  color: 'var(--td-lime-deep)',
+                  border: '1px solid rgba(236, 72, 153, 0.35)',
+                  color: '#BE185D',
                 }}
               >
-                LIFETIME
+                10% OFF
               </span>
             </div>
 
             <div>
-              <div style={{ fontSize: 13.5, fontWeight: 800, color: 'var(--td-text)', lineHeight: 1.25 }}>
-                Subscribe &amp; Save
+              <div style={{ fontSize: 13.5, fontWeight: 800, color: '#0F2334', lineHeight: 1.25 }}>
+                Membership
               </div>
-              <div style={{ fontSize: 11, color: 'var(--td-text-secondary)', marginTop: 3, lineHeight: 1.35 }}>
-                {isFirstOrderEligible
-                  ? '10% OFF • Member only'
-                  : 'Member savings pass'}
+              <div style={{ fontSize: 11, color: '#64748B', marginTop: 2, lineHeight: 1.35 }}>
+                {activeSubscription ? 'Active member pass' : 'Member-only savings'}
               </div>
             </div>
           </button>
         </div>
       </section>
 
-      {/* Local Service Trust & Contact Card (from Facebook Page) */}
-      <section aria-label="Abetterlovelaundry Local Service Info" style={{ ...glassCardStyle, padding: 15 }}>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            marginBottom: 11,
-            color: 'var(--td-lime-deep)',
-            fontWeight: 800,
-            fontSize: 13,
-          }}
-        >
-          <ShieldCheck size={17} color="#0369A1" />
-          <span>
-            {lang === 'en'
-              ? 'Abetterlovelaundry • Local Service'
-              : 'Abetterlovelaundry • स्थानीय सेवा'}
-          </span>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginBottom: 11 }}>
-          {[
-            { icon: MapPin, val: 'St. Pete', lbl: lang === 'en' ? 'Florida, US' : 'फ्लोरिडा, US' },
-            { icon: Sparkles, val: 'Open', lbl: lang === 'en' ? 'Now' : 'अभी खुला' },
-            { icon: Users, val: '24-48h', lbl: lang === 'en' ? 'Turnaround' : 'डिलीवरी' },
-          ].map((stat) => (
-            <div
-              key={stat.lbl}
+      {/* Boutique Local Service Contact Card */}
+      <section
+        aria-label="Abetterlovelaundry Contact Info"
+        style={{
+          background: 'linear-gradient(135deg, #0C2A42 0%, #0C4A6E 100%)',
+          borderRadius: 20,
+          padding: '15px 15px 14px',
+          color: '#FFFFFF',
+          boxShadow: '0 10px 24px rgba(12, 42, 66, 0.18)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 12,
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+            <img
+              src="/logo.png"
+              alt="Abetterlovelaundry"
               style={{
-                background: 'linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(224,242,254,0.65) 100%)',
-                border: '1px solid rgba(14, 165, 233, 0.25)',
-                borderRadius: 14,
-                padding: '10px 6px',
-                textAlign: 'center',
+                width: 40,
+                height: 40,
+                borderRadius: 99,
+                objectFit: 'cover',
+                border: '1.5px solid rgba(255, 255, 255, 0.65)',
+                flexShrink: 0,
               }}
-            >
-              <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--td-text)' }}>{stat.val}</div>
-              <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--td-text-secondary)' }}>
-                {stat.lbl}
+            />
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.2 }}>
+                Abetterlovelaundry
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#BAE6FD', marginTop: 2 }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                  <MapPin size={11} /> St. Pete, FL
+                </span>
+                <span>·</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+                  <Clock size={11} /> 8 AM – 8 PM
+                </span>
               </div>
             </div>
-          ))}
+          </div>
+
+          <span
+            style={{
+              fontSize: 10,
+              fontWeight: 800,
+              padding: '3px 8px',
+              borderRadius: 99,
+              background: 'rgba(56, 189, 248, 0.2)',
+              color: '#7DD3FC',
+              border: '1px solid rgba(125, 211, 252, 0.35)',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+            }}
+          >
+            24–48h Delivery
+          </span>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            gap: 8,
-            fontSize: 11.5,
-            fontWeight: 600,
-            color: 'var(--td-text-secondary)',
-            paddingTop: 9,
-            borderTop: '1px solid rgba(185, 212, 232, 0.65)',
-          }}
-        >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <Star size={14} fill="#EC4899" color="#EC4899" />
-            +1 727-601-2317
-          </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <Download size={14} color="#0369A1" />
-            Abetterlovelaundry@gmail.com
-          </span>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <a
+            href="tel:+17276012317"
+            style={{
+              minHeight: 36,
+              borderRadius: 11,
+              background: '#FFFFFF',
+              color: '#0C4A6E',
+              textDecoration: 'none',
+              fontSize: 12,
+              fontWeight: 800,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 6,
+            }}
+          >
+            <Phone size={14} color="#0284C7" />
+            Call Now
+          </a>
+          <a
+            href="mailto:Abetterlovelaundry@gmail.com"
+            style={{
+              minHeight: 36,
+              borderRadius: 11,
+              background: 'rgba(255, 255, 255, 0.14)',
+              border: '1px solid rgba(255, 255, 255, 0.28)',
+              color: '#FFFFFF',
+              textDecoration: 'none',
+              fontSize: 12,
+              fontWeight: 700,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 6,
+            }}
+          >
+            <Mail size={14} />
+            Email Us
+          </a>
         </div>
       </section>
     </div>

@@ -33,6 +33,7 @@ import {
   ImagePlus,
   Check,
   CreditCard,
+  Crown,
 } from 'lucide-react';
 
 const INFO_DOCS = {
@@ -83,7 +84,7 @@ export function ProfileScreen({
   onLogout,
   onDeleteAccount,
 }) {
-  const [activeSheet, setActiveSheet] = useState(null); // null | 'editProfile' | 'language' | 'enquiry' | 'contact' | 'settings' | 'logout' | 'deleteAccount'
+  const [activeSheet, setActiveSheet] = useState(null); // null | 'editProfile' | 'membership' | 'language' | 'enquiry' | 'contact' | 'settings' | 'logout' | 'deleteAccount'
   const [profileDraft, setProfileDraft] = useState(profile);
   const [avatarUrl, setAvatarUrl] = useState(null);
 
@@ -568,6 +569,57 @@ export function ProfileScreen({
       {/* Section: SUPPORT */}
       <div style={sectionLabelStyle}>SUPPORT</div>
       <div style={{ ...listCardStyle, borderRadius: 18 }}>
+        <button
+          type="button"
+          onClick={() => setActiveSheet('membership')}
+          className="profile-row"
+          style={{
+            padding: '11.5px 14px',
+            borderBottom: '1px solid #EEF2F6',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+            <div
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 10,
+                background: '#FCE7F3',
+                color: '#BE185D',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Crown size={17} strokeWidth={2} />
+            </div>
+            <span className="profile-row-title" style={{ fontSize: 13.5, fontWeight: 600 }}>
+              {lang === 'hi' ? 'मेरी सदस्यता' : 'My Membership'}
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                color: activeSubscription ? '#BE185D' : '#64748B',
+                background: activeSubscription ? '#FCE7F3' : '#F1F5F9',
+                padding: '2px 8px',
+                borderRadius: 99,
+              }}
+            >
+              {activeSubscription
+                ? activeSubscription.id === 'sub-platinum'
+                  ? '20% OFF'
+                  : '10% OFF'
+                : 'Join'}
+            </span>
+            <ChevronRight size={16} color="#94A3B8" className="profile-row-chevron" />
+          </div>
+        </button>
+
         {preferenceRows
           .filter((r) => ['live-chat', 'call-support', 'enquiry', 'track-enquiry'].includes(r.id))
           .map((row, idx, arr) => {
@@ -726,6 +778,185 @@ export function ProfileScreen({
       </button>
 
       <div style={{ height: 4 }} />
+
+      {/* My Membership Details Sheet */}
+      {activeSheet === 'membership' && (
+        <div className="sheet-backdrop" onClick={() => setActiveSheet(null)}>
+          <div
+            className="sheet-panel"
+            onClick={(e) => e.stopPropagation()}
+            style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: 17.5, fontWeight: 800, color: '#0F2334' }}>
+                My Membership
+              </h2>
+              <button
+                type="button"
+                aria-label="Close Membership"
+                onClick={() => setActiveSheet(null)}
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 9,
+                  border: '1px solid var(--td-border)',
+                  background: '#FFFFFF',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {activeSubscription ? (
+              <>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                    <div
+                      style={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: 12,
+                        background: 'linear-gradient(135deg, #F472B6 0%, #BE185D 100%)',
+                        color: '#FFFFFF',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Crown size={20} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: 15, fontWeight: 800, color: '#0F2334' }}>
+                        {activeSubscription.title}
+                      </div>
+                      <div style={{ fontSize: 11.5, fontWeight: 600, color: '#64748B' }}>
+                        {activeSubscription.paidVia || 'Debit / Credit Card'}
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: 10.5,
+                      fontWeight: 800,
+                      padding: '3px 9px',
+                      borderRadius: 99,
+                      background: '#FCE7F3',
+                      color: '#BE185D',
+                    }}
+                  >
+                    ACTIVE
+                  </span>
+                </div>
+
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(3, 1fr)',
+                    gap: 6,
+                    background: '#FDF2F8',
+                    borderRadius: 13,
+                    padding: '10px 6px',
+                    textAlign: 'center',
+                  }}
+                >
+                  <div>
+                    <div style={{ fontSize: 9.5, fontWeight: 700, color: '#9D174D', textTransform: 'uppercase' }}>
+                      Purchased
+                    </div>
+                    <div style={{ fontSize: 12, fontWeight: 800, color: '#0F2334', marginTop: 2 }}>
+                      {activeSubscription.purchasedOn || '23 Dec 2026'}
+                    </div>
+                  </div>
+                  <div style={{ borderLeft: '1px solid #FBCFE8', borderRight: '1px solid #FBCFE8' }}>
+                    <div style={{ fontSize: 9.5, fontWeight: 700, color: '#9D174D', textTransform: 'uppercase' }}>
+                      Validity
+                    </div>
+                    <div style={{ fontSize: 12, fontWeight: 800, color: '#0F2334', marginTop: 2 }}>
+                      {activeSubscription.validUntil || 'Lifetime'}
+                    </div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: 9.5, fontWeight: 700, color: '#9D174D', textTransform: 'uppercase' }}>
+                      Savings
+                    </div>
+                    <div style={{ fontSize: 12, fontWeight: 800, color: '#BE185D', marginTop: 2 }}>
+                      {activeSubscription.id === 'sub-platinum' ? '20% OFF' : '10% OFF'}
+                    </div>
+                  </div>
+                </div>
+
+                {Array.isArray(activeSubscription.perks) && activeSubscription.perks.length > 0 && (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+                    <div style={{ fontSize: 11, fontWeight: 800, color: '#64748B', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                      Benefits
+                    </div>
+                    {activeSubscription.perks.map((perk) => (
+                      <div key={perk} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, color: '#334155', fontWeight: 500 }}>
+                        <Check size={14} strokeWidth={3} color="#BE185D" style={{ flexShrink: 0 }} />
+                        <span>{perk}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  className="btn-primary"
+                  style={{ width: '100%', minHeight: 42, borderRadius: 12 }}
+                  onClick={() => {
+                    setActiveSheet(null);
+                    onNavigateOffers();
+                  }}
+                >
+                  Manage Membership
+                </button>
+              </>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12, textAlign: 'center', padding: '10px 4px' }}>
+                <div
+                  style={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: 14,
+                    background: '#FCE7F3',
+                    color: '#BE185D',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto',
+                  }}
+                >
+                  <Crown size={24} />
+                </div>
+                <div>
+                  <div style={{ fontSize: 16, fontWeight: 800, color: '#0F2334' }}>
+                    10% OFF — Member Only
+                  </div>
+                  <div style={{ fontSize: 12.5, color: '#64748B', marginTop: 4 }}>
+                    Join today to unlock member savings on every wash, ironing &amp; dry clean order.
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="btn-amber"
+                  style={{ width: '100%', minHeight: 42, borderRadius: 12 }}
+                  onClick={() => {
+                    setActiveSheet(null);
+                    onNavigateOffers();
+                  }}
+                >
+                  View Membership Plans
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Enquiry Bottom Sheet */}
       {activeSheet === 'enquiry' && (
