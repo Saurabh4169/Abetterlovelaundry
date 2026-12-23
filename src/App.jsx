@@ -20,8 +20,10 @@ import { LiveChatScreen } from './components/LiveChatScreen';
 import { TrackEnquiryScreen } from './components/TrackEnquiryScreen';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import { ResultsScreen } from './components/ResultsScreen';
+import { SplashScreen } from './components/SplashScreen';
 
 export function App() {
+  const [showSplash, setShowSplash] = useState(true);
   const [showWelcome, setShowWelcome] = useState(true);
   const [lang, setLang] = useState('en');
   // activeTab: 'home' | 'packages' | 'orders' | 'profile' | 'stores'
@@ -652,6 +654,7 @@ export function App() {
         <span className="phone-side-btn power" aria-hidden="true" />
 
         <div className="app-shell">
+          {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
           {showWelcome ? (
             <WelcomeScreen
               onLoginSuccess={(email) => {
