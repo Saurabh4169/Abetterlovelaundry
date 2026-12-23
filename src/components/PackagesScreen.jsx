@@ -83,10 +83,10 @@ export function PackagesScreen({
         style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr 1.2fr',
-          gap: 5,
+          gap: 3,
           background: '#FFFFFF',
-          padding: 4,
-          borderRadius: 14,
+          padding: 3,
+          borderRadius: 11,
           border: '1px solid var(--td-border)',
         }}
       >
@@ -104,13 +104,13 @@ export function PackagesScreen({
               aria-selected={active}
               onClick={() => setTab(t.id)}
               style={{
-                minHeight: 40,
-                borderRadius: 10,
+                minHeight: 32,
+                borderRadius: 8,
                 border: 'none',
                 background: active ? 'var(--td-lime-soft)' : 'transparent',
                 color: active ? 'var(--td-lime-deep)' : 'var(--td-text-secondary)',
                 fontWeight: active ? 800 : 600,
-                fontSize: 12.5,
+                fontSize: 11.5,
                 cursor: 'pointer',
               }}
             >
@@ -199,6 +199,12 @@ export function PackagesScreen({
                 type="button"
                 className="btn-primary"
                 onClick={() => setCheckoutItem({ kind: 'package', data: pkg })}
+                style={{
+                  minHeight: 38,
+                  padding: '6px 14px',
+                  fontSize: 13,
+                  borderRadius: 11,
+                }}
               >
                 {lang === 'en' ? `Buy ${pkg.name} • $${pkg.pay}` : `${pkg.name} खरीदें • $${pkg.pay}`}
               </button>
@@ -207,48 +213,255 @@ export function PackagesScreen({
         </div>
       )}
 
-      {/* Active Packages Tab */}
+      {/* Active Packages Tab — Premium Card Design */}
       {tab === 'active' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {activePackages.length === 0 ? (
-            <div className="card" style={{ textAlign: 'center', padding: '26px 14px' }}>
+            <div className="card" style={{ textAlign: 'center', padding: '28px 16px' }}>
+              <Package size={32} color="#0EA5E9" style={{ marginBottom: 8 }} />
               <div style={{ fontSize: 15, fontWeight: 800 }}>No active packages yet</div>
-              <p style={{ margin: '4px 0 12px', fontSize: 12.5, color: 'var(--td-text-secondary)' }}>
-                Pick a laundry bundle to save up to 20% on pickups &amp; deliveries.
+              <p style={{ margin: '4px 0 14px', fontSize: 12.5, color: 'var(--td-text-secondary)' }}>
+                Pick a laundry bundle to save up to 20%.
               </p>
               <button type="button" className="btn-primary" onClick={() => setTab('buy')}>
                 Browse Packages
               </button>
             </div>
           ) : (
-            activePackages.map((ap) => (
-              <div key={ap.uid} className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <CheckCircle2 size={16} color="#0284C7" />
-                    <strong style={{ fontSize: 15 }}>{ap.name} Package</strong>
-                  </div>
-                  <div style={{ fontSize: 12, color: 'var(--td-text-secondary)', marginTop: 3 }}>
-                    Service value ${ap.get} • {ap.purchasedOn}
-                  </div>
-                  <div style={{ fontSize: 11.5, color: 'var(--td-lime-dark)', fontWeight: 700, marginTop: 2 }}>
-                    Active Bundle • Paid via {ap.paidVia}
-                  </div>
-                </div>
-                <span
+            <>
+              {/* Quick Summary KPI Row */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(3, 1fr)',
+                  gap: 8,
+                }}
+              >
+                <div
                   style={{
-                    fontSize: 11,
-                    fontWeight: 800,
-                    background: 'var(--td-success-soft)',
-                    color: 'var(--td-success)',
-                    padding: '4px 9px',
-                    borderRadius: 99,
+                    background: '#FFFFFF',
+                    border: '1px solid var(--td-border)',
+                    borderRadius: 16,
+                    padding: '10px 8px',
+                    textAlign: 'center',
+                    boxShadow: 'var(--td-shadow-sm)',
                   }}
                 >
-                  ACTIVE
-                </span>
+                  <div style={{ fontSize: 17, fontWeight: 800, color: '#0369A1' }}>
+                    ${activePackages.reduce((s, a) => s + a.get, 0)}
+                  </div>
+                  <div style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--td-text-secondary)' }}>
+                    Total Value
+                  </div>
+                </div>
+                <div
+                  style={{
+                    background: '#FFFFFF',
+                    border: '1px solid var(--td-border)',
+                    borderRadius: 16,
+                    padding: '10px 8px',
+                    textAlign: 'center',
+                    boxShadow: 'var(--td-shadow-sm)',
+                  }}
+                >
+                  <div style={{ fontSize: 17, fontWeight: 800, color: '#BE185D' }}>
+                    +${activePackages.reduce((s, a) => s + Math.max(0, a.get - a.pay), 0)}
+                  </div>
+                  <div style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--td-text-secondary)' }}>
+                    Bonus Saved
+                  </div>
+                </div>
+                <div
+                  style={{
+                    background: '#FFFFFF',
+                    border: '1px solid var(--td-border)',
+                    borderRadius: 16,
+                    padding: '10px 8px',
+                    textAlign: 'center',
+                    boxShadow: 'var(--td-shadow-sm)',
+                  }}
+                >
+                  <div style={{ fontSize: 17, fontWeight: 800, color: 'var(--td-text)' }}>
+                    {activePackages.length}
+                  </div>
+                  <div style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--td-text-secondary)' }}>
+                    Bundles
+                  </div>
+                </div>
               </div>
-            ))
+
+              {/* Premium Active Bundle Cards */}
+              {activePackages.map((ap, idx) => {
+                const bonus = Math.max(0, ap.get - ap.pay);
+                const isPrimary = idx === 0;
+                return (
+                  <div
+                    key={ap.uid}
+                    style={{
+                      position: 'relative',
+                      background: isPrimary
+                        ? 'linear-gradient(145deg, #FFFFFF 0%, #F0F9FF 100%)'
+                        : 'linear-gradient(145deg, #FFFFFF 0%, #FDF2F8 100%)',
+                      border: isPrimary
+                        ? '1.5px solid rgba(14, 165, 233, 0.38)'
+                        : '1.5px solid rgba(236, 72, 153, 0.32)',
+                      borderRadius: 20,
+                      padding: 15,
+                      boxShadow: '0 10px 24px rgba(12, 74, 110, 0.08)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 12,
+                      overflow: 'hidden',
+                    }}
+                  >
+                    {/* Header row */}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                        <div
+                          style={{
+                            width: 42,
+                            height: 42,
+                            borderRadius: 13,
+                            background: isPrimary
+                              ? 'linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%)'
+                              : 'linear-gradient(135deg, #F472B6 0%, #BE185D 100%)',
+                            color: '#FFFFFF',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            flexShrink: 0,
+                            boxShadow: isPrimary
+                              ? '0 6px 14px rgba(2, 132, 199, 0.25)'
+                              : '0 6px 14px rgba(190, 24, 93, 0.22)',
+                          }}
+                        >
+                          {isPrimary ? <Crown size={20} /> : <Package size={20} />}
+                        </div>
+                        <div>
+                          <div style={{ fontSize: 15.5, fontWeight: 800, color: 'var(--td-text)' }}>
+                            {ap.name}
+                          </div>
+                          <div style={{ fontSize: 11.5, color: 'var(--td-text-secondary)', fontWeight: 600 }}>
+                            {ap.purchasedOn}
+                          </div>
+                        </div>
+                      </div>
+
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 5,
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          letterSpacing: '0.4px',
+                          background: '#FFFFFF',
+                          color: isPrimary ? '#0369A1' : '#BE185D',
+                          border: isPrimary
+                            ? '1px solid rgba(14, 165, 233, 0.35)'
+                            : '1px solid rgba(236, 72, 153, 0.35)',
+                          padding: '4px 10px',
+                          borderRadius: 99,
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: 6,
+                            height: 6,
+                            borderRadius: 99,
+                            background: isPrimary ? '#0EA5E9' : '#EC4899',
+                          }}
+                        />
+                        ACTIVE
+                      </span>
+                    </div>
+
+                    {/* Value & Progress Bar */}
+                    <div
+                      style={{
+                        background: 'rgba(255, 255, 255, 0.85)',
+                        border: '1px solid rgba(185, 212, 232, 0.55)',
+                        borderRadius: 14,
+                        padding: '10px 12px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 7,
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                        <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--td-text-secondary)' }}>
+                          Available Value
+                        </span>
+                        <span style={{ fontSize: 18, fontWeight: 800, color: isPrimary ? '#0369A1' : '#BE185D' }}>
+                          ${ap.get}
+                        </span>
+                      </div>
+
+                      <div
+                        style={{
+                          width: '100%',
+                          height: 7,
+                          borderRadius: 99,
+                          background: '#E2E8F0',
+                          overflow: 'hidden',
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            borderRadius: 99,
+                            background: isPrimary
+                              ? 'linear-gradient(90deg, #38BDF8 0%, #0284C7 100%)'
+                              : 'linear-gradient(90deg, #F472B6 0%, #DB2777 100%)',
+                          }}
+                        />
+                      </div>
+
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, fontWeight: 600, color: '#64748B' }}>
+                        <span>Paid: ${ap.pay}</span>
+                        <span style={{ color: isPrimary ? '#0284C7' : '#BE185D', fontWeight: 700 }}>
+                          +${bonus} Bonus
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Footer info */}
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        fontSize: 11.5,
+                        fontWeight: 600,
+                        color: 'var(--td-text-secondary)',
+                      }}
+                    >
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                        <CheckCircle2 size={14} color={isPrimary ? '#0284C7' : '#BE185D'} />
+                        Paid via {ap.paidVia}
+                      </span>
+                      <span style={{ fontWeight: 700, color: 'var(--td-text)' }}>Ready to use</span>
+                    </div>
+                  </div>
+                );
+              })}
+
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => setTab('buy')}
+                style={{
+                  width: '100%',
+                  borderStyle: 'dashed',
+                  borderColor: 'var(--td-lime)',
+                  color: '#0369A1',
+                  fontWeight: 700,
+                }}
+              >
+                + Add Another Bundle
+              </button>
+            </>
           )}
         </div>
       )}
@@ -332,6 +545,12 @@ export function PackagesScreen({
                     type="button"
                     className="btn-amber"
                     onClick={() => setCheckoutItem({ kind: 'subscription', data: plan })}
+                    style={{
+                      minHeight: 38,
+                      padding: '6px 14px',
+                      fontSize: 13,
+                      borderRadius: 11,
+                    }}
                   >
                     Activate for ${plan.price}
                   </button>

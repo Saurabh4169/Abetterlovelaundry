@@ -194,19 +194,19 @@ export function HomeScreen({
             >
               <div
                 style={{
-                  width: 42,
-                  height: 42,
+                  width: 34,
+                  height: 34,
                   borderRadius: 999,
                   background: '#FFFFFF',
-                  color: '#2D4A09',
+                  color: '#0369A1',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 6px 16px rgba(0, 0, 0, 0.2)',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.18)',
                   flexShrink: 0,
                 }}
               >
-                <MapPin size={19} strokeWidth={2.2} />
+                <MapPin size={16} strokeWidth={2.2} />
               </div>
 
               <div style={{ minWidth: 0 }}>
@@ -249,8 +249,8 @@ export function HomeScreen({
                 aria-label="Use current GPS location"
                 title="Use Current Location"
                 style={{
-                  width: 40,
-                  height: 40,
+                  width: 34,
+                  height: 34,
                   borderRadius: 999,
                   border: '1px solid rgba(255, 255, 255, 0.45)',
                   background: 'rgba(255, 255, 255, 0.2)',
@@ -262,7 +262,7 @@ export function HomeScreen({
                   cursor: 'pointer',
                 }}
               >
-                <LocateFixed size={18} />
+                <LocateFixed size={15} />
               </button>
 
               <button
@@ -271,20 +271,20 @@ export function HomeScreen({
                 aria-label="Search services and prices"
                 title="Search Price List"
                 style={{
-                  width: 42,
-                  height: 42,
+                  width: 34,
+                  height: 34,
                   borderRadius: 999,
                   border: 'none',
                   background: '#FFFFFF',
-                  color: '#182114',
+                  color: '#0F2334',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 6px 16px rgba(0, 0, 0, 0.2)',
+                  boxShadow: '0 4px 12px rgba(0, 0, 0, 0.18)',
                   cursor: 'pointer',
                 }}
               >
-                <Search size={19} />
+                <Search size={16} />
               </button>
             </div>
           </div>

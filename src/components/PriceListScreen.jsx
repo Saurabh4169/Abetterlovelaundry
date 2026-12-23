@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowLeft,
   Search,
   Plus,
   Minus,
@@ -8,7 +7,6 @@ import {
   RefreshCw,
   ShoppingBag,
   AlertTriangle,
-  MapPin,
   Trash2,
   X,
   ChevronUp,
@@ -137,48 +135,6 @@ export function PriceListScreen({
           )}
         </button>
       </div>
-
-      {/* Active Location Pricing Bar */}
-      {selectedLocation && (
-        <button
-          type="button"
-          onClick={onOpenLocationPicker}
-          style={{
-            width: '100%',
-            padding: '10px 13px',
-            borderRadius: 14,
-            border: '1px solid rgba(151, 201, 29, 0.45)',
-            background: 'linear-gradient(135deg, #FFFFFF 0%, #EEF8D6 100%)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 8,
-            cursor: 'pointer',
-            textAlign: 'left',
-          }}
-        >
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 12.5, fontWeight: 700, color: 'var(--td-text)' }}>
-            <MapPin size={15} color="#3F6212" />
-            <span>
-              {selectedLocation.area}, {selectedLocation.cityLine}
-            </span>
-          </span>
-          <span
-            style={{
-              fontSize: 11,
-              fontWeight: 800,
-              padding: '3px 8px',
-              borderRadius: 99,
-              background: '#FFFFFF',
-              color: '#3F6212',
-              border: '1px solid var(--td-lime)',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {selectedLocation.rateBadge} • Change
-          </span>
-        </button>
-      )}
 
       {/* Offline Banner */}
       {isOffline && (

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, CheckCircle2, Lock, Mail, ShieldCheck, Sparkles, User } from 'lucide-react';
+import { CheckCircle2, Lock, Mail, ShieldCheck, Sparkles, User } from 'lucide-react';
 
 export function WelcomeScreen({ onLoginSuccess, onSignUpSuccess, onGuestExplore }) {
   const [authSheet, setAuthSheet] = useState(null); // null | 'login' | 'signup'
@@ -219,35 +219,15 @@ export function WelcomeScreen({ onLoginSuccess, onSignUpSuccess, onGuestExplore 
       {authSheet && (
         <div className="sheet-backdrop" onClick={() => setAuthSheet(null)}>
           <div className="sheet-panel" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-              <button
-                type="button"
-                aria-label="Back"
-                onClick={() => setAuthSheet(null)}
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 10,
-                  border: '1px solid var(--td-border)',
-                  background: '#FFFFFF',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                }}
-              >
-                <ArrowLeft size={16} />
-              </button>
-              <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>
-                  {authSheet === 'login' ? 'Login to Your Account' : 'Create Abetterlovelaundry Account'}
-                </h2>
-                <span style={{ fontSize: 12, color: 'var(--td-text-secondary)' }}>
-                  {authSheet === 'login'
-                    ? 'Sign in with your email and password'
-                    : 'Get 10% OFF — Member only'}
-                </span>
-              </div>
+            <div style={{ marginBottom: 12 }}>
+              <h2 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>
+                {authSheet === 'login' ? 'Login to Your Account' : 'Create Abetterlovelaundry Account'}
+              </h2>
+              <span style={{ fontSize: 12, color: 'var(--td-text-secondary)' }}>
+                {authSheet === 'login'
+                  ? 'Sign in with your email and password'
+                  : 'Get 10% OFF — Member only'}
+              </span>
             </div>
 
             {authSheet === 'login' ? (

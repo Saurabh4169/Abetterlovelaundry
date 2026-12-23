@@ -8,19 +8,19 @@ export function TopBar({
   onOpenNotifications,
   onLogoClick,
 }) {
-  // Minimal centered header for all screens other than Home (Hive Tennis reference style)
+  // Minimal centered header for all screens other than Home
   if (pageTitle) {
     return (
       <header
         style={{
           flexShrink: 0,
           zIndex: 40,
-          background: 'rgba(255, 255, 255, 0.98)',
-          borderBottom: '1px solid rgba(185, 212, 232, 0.55)',
-          padding: '8px 12px',
-          minHeight: 54,
+          height: 54,
+          background: '#FFFFFF',
+          borderBottom: '1px solid #E2E8F0',
+          padding: '0 10px',
           display: 'grid',
-          gridTemplateColumns: '44px 1fr 44px',
+          gridTemplateColumns: '40px 1fr 40px',
           alignItems: 'center',
         }}
       >
@@ -29,11 +29,11 @@ export function TopBar({
           onClick={onBack}
           aria-label="Go back"
           style={{
-            width: 40,
-            height: 40,
+            width: 38,
+            height: 38,
             background: 'transparent',
             border: 'none',
-            borderRadius: 12,
+            borderRadius: 10,
             color: '#0F2334',
             display: 'inline-flex',
             alignItems: 'center',
@@ -42,14 +42,14 @@ export function TopBar({
             padding: 0,
           }}
         >
-          <ChevronLeft size={23} strokeWidth={2.4} />
+          <ChevronLeft size={22} strokeWidth={2.4} />
         </button>
 
         <h1
           style={{
             margin: 0,
             textAlign: 'center',
-            fontSize: 15,
+            fontSize: 14.5,
             fontWeight: 800,
             letterSpacing: '1.2px',
             textTransform: 'uppercase',
@@ -67,15 +67,16 @@ export function TopBar({
     );
   }
 
-  // Home TopBar: Logo + Notification Bell
+  // Home TopBar: Compact height matching the lower nav bar (54px)
   return (
     <header
       style={{
         flexShrink: 0,
         zIndex: 40,
-        background: 'rgba(255, 255, 255, 0.98)',
-        borderBottom: '1px solid var(--td-border)',
-        padding: '8px 12px',
+        height: 54,
+        background: '#FFFFFF',
+        borderBottom: '1px solid #E2E8F0',
+        padding: '0 12px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -93,58 +94,56 @@ export function TopBar({
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
-          minHeight: 44,
+          height: 38,
         }}
       >
-        <TumbledryLogo size="md" />
+        <TumbledryLogo size="sm" />
       </button>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <button
-          type="button"
-          onClick={onOpenNotifications}
-          aria-label={`Notifications, ${unreadCount} unread`}
-          title="Notifications"
-          style={{
-            position: 'relative',
-            width: 42,
-            height: 42,
-            borderRadius: 12,
-            border: '1px solid var(--td-border)',
-            background: 'var(--td-surface)',
-            color: 'var(--td-text)',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-          }}
-        >
-          <Bell size={19} />
-          {unreadCount > 0 && (
-            <span
-              style={{
-                position: 'absolute',
-                top: 6,
-                right: 6,
-                minWidth: 16,
-                height: 16,
-                padding: '0 4px',
-                borderRadius: 99,
-                background: '#EC4899',
-                color: '#FFFFFF',
-                fontSize: 10,
-                fontWeight: 800,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                border: '1.5px solid #FFFFFF',
-              }}
-            >
-              {unreadCount}
-            </span>
-          )}
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={onOpenNotifications}
+        aria-label={`Notifications, ${unreadCount} unread`}
+        title="Notifications"
+        style={{
+          position: 'relative',
+          width: 36,
+          height: 36,
+          borderRadius: 10,
+          border: '1px solid #E2E8F0',
+          background: '#FFFFFF',
+          color: '#1E293B',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          cursor: 'pointer',
+        }}
+      >
+        <Bell size={18} />
+        {unreadCount > 0 && (
+          <span
+            style={{
+              position: 'absolute',
+              top: 4,
+              right: 4,
+              minWidth: 15,
+              height: 15,
+              padding: '0 4px',
+              borderRadius: 99,
+              background: '#EC4899',
+              color: '#FFFFFF',
+              fontSize: 9.5,
+              fontWeight: 800,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              border: '1.5px solid #FFFFFF',
+            }}
+          >
+            {unreadCount}
+          </span>
+        )}
+      </button>
     </header>
   );
 }
