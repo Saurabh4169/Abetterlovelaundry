@@ -1,30 +1,43 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft,
-  Headphones,
+  ChevronLeft,
   ImagePlus,
   MessageCircle,
   Phone,
   Send,
-  Sparkles,
+  Package,
 } from 'lucide-react';
 
 function buildContextualReply(text) {
   const lower = text.toLowerCase();
   if (lower.includes('track') || lower.includes('4821') || lower.includes('order')) {
-    return 'Order ABL-4821 (Wash, Dry & Fold) is currently in Wash & Dry at Abetterlovelaundry in Saint Petersburg, FL. Estimated delivery is tomorrow at 5:00 PM.';
+    return 'Order #ABL-4821 (Wash, Dry & Fold) is currently in Cleaning at Abetterlovelaundry in Saint Petersburg, FL. Estimated delivery is tomorrow by 5:00 PM.';
+  }
+  if (lower.includes('hour') || lower.includes('area') || lower.includes('where') || lower.includes('open')) {
+    return 'We are open daily 8:00 AM – 8:00 PM, serving Saint Petersburg, St. Pete Beach, Clearwater, Pinellas Park, Largo & New Port Richey, FL.';
+  }
+  if (lower.includes('price') || lower.includes('rate') || lower.includes('cost') || lower.includes('iron')) {
+    return 'Wash, Dry & Fold starts at $2.25/lb, Wash & Ironing at $3.50/lb, Dry Clean shirts at $6, and Shoe Care at $18/pair.';
+  }
+  if (lower.includes('bulk') || lower.includes('barber') || lower.includes('salon') || lower.includes('commercial')) {
+    return 'We proudly handle towels, capes & linens for local barbershops, salons, and businesses! Call +1 727-601-2317 or email Abetterlovelaundry@gmail.com for a custom pickup plan.';
+  }
+  if (lower.includes('member') || lower.includes('10%') || lower.includes('offer') || lower.includes('discount')) {
+    return 'Use code MEMBER10 at checkout for 10% OFF — member-only pricing on Wash, Ironing & Dry Clean pickups!';
   }
   if (lower.includes('stain')) {
-    return 'We treat everyday stains gently and carefully. Share a close-up photo here and we will note it for your pickup.';
+    return 'Send a close-up photo of the stain here and our team will treat it with extra care during pickup & wash.';
   }
-  if (lower.includes('express') || lower.includes('slot') || lower.includes('pickup')) {
-    return 'Express Delivery (+66%) is available for our next pickup slots in Saint Petersburg, FL with 24-hour turnaround.';
-  }
-  if (lower.includes('package') || lower.includes('member')) {
-    return 'Member bundles (Family Max 20%, Regular Plus 15%, Starter Value 10%) save you on wash, dry, fold & ironing pickups!';
-  }
-  return `Thanks! We’ve noted "${text}". Call us anytime at +1 727-601-2317 or email Abetterlovelaundry@gmail.com.`;
+  return `Thanks! We’ve received your message about "${text}". For urgent requests, call +1 727-601-2317 or email Abetterlovelaundry@gmail.com.`;
 }
+
+const QUICK_CHIPS = [
+  'Track #ABL-4821',
+  'Hours & Pickup Areas',
+  'Wash & Ironing Prices',
+  'Barbershop / Bulk Quote',
+  '10% Member Offer',
+];
 
 export function LiveChatScreen({
   lang,
@@ -34,14 +47,15 @@ export function LiveChatScreen({
   onOpenWhatsApp,
   onShowToast,
 }) {
+  const firstName = (userName || 'there').split(' ')[0];
   const [messages, setMessages] = useState([
     {
       id: 'c-1',
       sender: 'agent',
       text:
         lang === 'hi'
-          ? `नमस्ते ${userName.split(' ')[0]}! Abetterlovelaundry लाइव सपोर्ट में आपका स्वागत है। आज हम आपकी क्या मदद कर सकते हैं?`
-          : `Hi ${userName.split(' ')[0]}! Welcome to Abetterlovelaundry Support. How can we help with your pickup, wash, dry, fold or delivery today?`,
+          ? `नमस्ते ${firstName}! Abetterlovelaundry सपोर्ट में आपका स्वागत है। हम आपकी क्या मदद कर सकते हैं?`
+          : `Hi ${firstName}! Welcome to Abetterlovelaundry (Saint Petersburg, FL). How can we help with your pickup, wash, dry, fold or ironing today?`,
       time: 'Just now',
     },
   ]);
@@ -56,19 +70,11 @@ export function LiveChatScreen({
     const clean = (presetText ?? input).trim();
     if (!clean) return;
     const nextIdx = messages.length + 1;
-    const userMsg = {
-      id: `c-u-${nextIdx}`,
-      sender: 'user',
-      text: clean,
-      time: 'Now',
-    };
-    const agentMsg = {
-      id: `c-a-${nextIdx + 1}`,
-      sender: 'agent',
-      text: buildContextualReply(clean),
-      time: 'Now',
-    };
-    setMessages((prev) => [...prev, userMsg, agentMsg]);
+    setMessages((prev) => [
+      ...prev,
+      { id: `c-u-${nextIdx}`, sender: 'user', text: clean, time: 'Now' },
+      { id: `c-a-${nextIdx + 1}`, sender: 'agent', text: buildContextualReply(clean), time: 'Now' },
+    ]);
     if (!presetText) setInput('');
   };
 
@@ -83,130 +89,130 @@ export function LiveChatScreen({
         background: 'var(--td-bg)',
       }}
     >
-      {/* Dedicated Chat Page Header */}
-      <div
+      {/* Clean 54px White Header matching rest of app */}
+      <header
         style={{
           flexShrink: 0,
-          background: 'linear-gradient(135deg, #FFFFFF 0%, #F1FAD9 100%)',
-          borderBottom: '1px solid var(--td-border)',
-          padding: '10px 12px',
+          height: 54,
+          background: '#FFFFFF',
+          borderBottom: '1px solid #E2E8F0',
+          padding: '0 10px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 8,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
           <button
             type="button"
             onClick={onBack}
             aria-label="Back to Profile"
             style={{
-              width: 40,
-              height: 40,
-              borderRadius: 12,
-              border: '1px solid var(--td-border)',
-              background: '#FFFFFF',
-              color: 'var(--td-text)',
+              width: 34,
+              height: 34,
+              borderRadius: 10,
+              border: 'none',
+              background: 'transparent',
+              color: '#0F2334',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
+              padding: 0,
               flexShrink: 0,
             }}
           >
-            <ArrowLeft size={18} />
+            <ChevronLeft size={22} strokeWidth={2.4} />
           </button>
 
-          <div
+          <img
+            src="/logo.png"
+            alt="Abetterlovelaundry"
             style={{
-              width: 40,
-              height: 40,
-              borderRadius: 12,
-              background: 'linear-gradient(135deg, #97C91D 0%, #5B8C11 100%)',
-              color: '#FFFFFF',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              width: 32,
+              height: 32,
+              borderRadius: 99,
+              objectFit: 'cover',
+              border: '1.5px solid rgba(14, 165, 233, 0.3)',
               flexShrink: 0,
             }}
-          >
-            <Headphones size={19} />
-          </div>
+          />
 
           <div style={{ minWidth: 0 }}>
-            <h1
+            <div
               style={{
-                margin: 0,
-                fontSize: 15,
+                fontSize: 13.5,
                 fontWeight: 800,
-                color: 'var(--td-text)',
+                color: '#0F2334',
+                lineHeight: 1.15,
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
               }}
             >
-              {lang === 'hi' ? 'लाइव चैट सहायता' : 'Live Chat Support'}
-            </h1>
-            <div style={{ fontSize: 11.5, fontWeight: 700, color: '#0284C7' }}>
-              ● {lang === 'hi' ? 'ऑनलाइन' : 'Online'}
+              Abetterlovelaundry
+            </div>
+            <div style={{ fontSize: 10.5, fontWeight: 700, color: '#0284C7', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ width: 6, height: 6, borderRadius: 99, background: '#0EA5E9' }} />
+              Online · St. Pete, FL
             </div>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexShrink: 0 }}>
           <button
             type="button"
             onClick={onOpenWhatsApp}
-            aria-label="Switch to WhatsApp"
-            title="WhatsApp"
+            aria-label="Message Support"
+            title="Message"
             style={{
-              width: 38,
-              height: 38,
-              borderRadius: 11,
-              border: '1px solid #BBF7D0',
-              background: '#F0FDF4',
-              color: '#15803D',
+              width: 34,
+              height: 34,
+              borderRadius: 10,
+              border: '1px solid #E2E8F0',
+              background: '#FFFFFF',
+              color: '#0284C7',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
             }}
           >
-            <MessageCircle size={17} />
+            <MessageCircle size={16} />
           </button>
           <button
             type="button"
             onClick={onCallSupport}
-            aria-label="Call Support"
+            aria-label="Call +1 727-601-2317"
             title="Call Support"
             style={{
-              width: 38,
-              height: 38,
-              borderRadius: 11,
-              border: '1px solid var(--td-border)',
+              width: 34,
+              height: 34,
+              borderRadius: 10,
+              border: '1px solid #E2E8F0',
               background: '#FFFFFF',
-              color: 'var(--td-text)',
+              color: '#0F2334',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
             }}
           >
-            <Phone size={16} />
+            <Phone size={15} />
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* Active Order Context Pill */}
+      {/* Compact Active Order Context Bar */}
       <div
         style={{
           flexShrink: 0,
           margin: '10px 12px 0',
           padding: '8px 12px',
-          borderRadius: 13,
-          background: 'rgba(255, 255, 255, 0.9)',
-          border: '1px solid var(--td-border)',
+          borderRadius: 12,
+          background: '#FFFFFF',
+          border: '1px solid rgba(185, 212, 232, 0.7)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -214,11 +220,22 @@ export function LiveChatScreen({
           fontSize: 12,
         }}
       >
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, color: 'var(--td-text)' }}>
-          <Sparkles size={14} color="#3F6212" />
-          Active Order: ABL-4821 (Wash &amp; Fold)
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, color: '#0F2334' }}>
+          <Package size={14} color="#0284C7" />
+          #ABL-4821 · Wash &amp; Fold
         </span>
-        <span style={{ fontWeight: 700, color: 'var(--td-amber-dark)' }}>Cleaning</span>
+        <span
+          style={{
+            fontSize: 10.5,
+            fontWeight: 700,
+            padding: '2px 8px',
+            borderRadius: 99,
+            background: '#FDF2F8',
+            color: '#BE185D',
+          }}
+        >
+          Cleaning
+        </span>
       </div>
 
       {/* Scrollable Message Thread */}
@@ -251,20 +268,22 @@ export function LiveChatScreen({
               <div
                 style={{
                   background: isUser
-                    ? 'linear-gradient(135deg, #659B14 0%, #3F6212 100%)'
+                    ? 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)'
                     : '#FFFFFF',
-                  color: isUser ? '#FFFFFF' : 'var(--td-text)',
+                  color: isUser ? '#FFFFFF' : '#0F2334',
                   border: isUser ? 'none' : '1px solid var(--td-border)',
                   borderRadius: isUser ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-                  padding: '10px 13px',
+                  padding: '9px 13px',
                   fontSize: 13,
                   lineHeight: 1.45,
-                  boxShadow: 'var(--td-shadow-sm)',
+                  boxShadow: isUser
+                    ? '0 4px 12px rgba(2, 132, 199, 0.22)'
+                    : '0 2px 8px rgba(12, 74, 110, 0.05)',
                 }}
               >
                 {m.text}
               </div>
-              <span style={{ fontSize: 10.5, color: '#64748B', padding: '0 4px' }}>
+              <span style={{ fontSize: 10, color: '#64748B', padding: '0 4px' }}>
                 {m.time}
               </span>
             </div>
@@ -273,40 +292,36 @@ export function LiveChatScreen({
         <div ref={bottomRef} />
       </div>
 
-      {/* Quick Chips + Input Composer Docked at Bottom */}
+      {/* Quick Chips + Input Composer */}
       <div
         style={{
           flexShrink: 0,
           background: '#FFFFFF',
-          borderTop: '1px solid var(--td-border)',
-          padding: '10px 12px 18px',
+          borderTop: '1px solid #E2E8F0',
+          padding: '9px 12px 14px',
           display: 'flex',
           flexDirection: 'column',
-          gap: 9,
+          gap: 8,
         }}
       >
         <div className="no-scrollbar" style={{ display: 'flex', gap: 6, overflowX: 'auto' }}>
-          {[
-            'Track ABL-4821',
-            'Stain removal query',
-            'Express pickup slot',
-            'Member Packages',
-          ].map((chip) => (
+          {QUICK_CHIPS.map((chip) => (
             <button
               key={chip}
               type="button"
               onClick={() => sendMessage(chip)}
               style={{
                 flex: '0 0 auto',
-                minHeight: 32,
-                padding: '4px 11px',
+                height: 30,
+                padding: '0 11px',
                 borderRadius: 99,
-                border: '1px solid var(--td-lime)',
-                background: 'var(--td-lime-soft)',
-                color: 'var(--td-lime-deep)',
+                border: '1px solid rgba(14, 165, 233, 0.35)',
+                background: '#F0F9FF',
+                color: '#0369A1',
                 fontSize: 11.5,
                 fontWeight: 700,
                 cursor: 'pointer',
+                whiteSpace: 'nowrap',
               }}
             >
               {chip}
@@ -322,15 +337,15 @@ export function LiveChatScreen({
           style={{ display: 'flex', alignItems: 'center', gap: 7 }}
         >
           <label
-            aria-label="Attach garment photo"
+            aria-label="Attach photo"
             title="Attach photo"
             style={{
-              width: 42,
-              height: 42,
-              borderRadius: 12,
-              border: '1px solid var(--td-border-strong)',
-              background: 'var(--td-surface-alt)',
-              color: '#3F6212',
+              width: 38,
+              height: 38,
+              borderRadius: 11,
+              border: '1px solid #E2E8F0',
+              background: '#F8FAFC',
+              color: '#0284C7',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -338,7 +353,7 @@ export function LiveChatScreen({
               flexShrink: 0,
             }}
           >
-            <ImagePlus size={18} />
+            <ImagePlus size={17} />
             <input
               type="file"
               accept="image/*"
@@ -357,28 +372,39 @@ export function LiveChatScreen({
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder={lang === 'hi' ? 'अपना संदेश लिखें...' : 'Type your message...'}
+            placeholder={lang === 'hi' ? 'अपना संदेश लिखें...' : 'Type a message...'}
             aria-label="Live chat message"
             style={{
               flex: 1,
               minWidth: 0,
-              minHeight: 44,
+              height: 38,
               padding: '0 13px',
-              borderRadius: 13,
-              border: '1.5px solid var(--td-border-strong)',
-              background: 'var(--td-surface-alt)',
-              fontSize: 13.5,
-              color: 'var(--td-text)',
+              borderRadius: 11,
+              border: '1px solid #CBDCEB',
+              background: '#F6FAFD',
+              fontSize: 13,
+              color: '#0F2334',
             }}
           />
 
           <button
             type="submit"
-            className="btn-primary"
             aria-label="Send message"
-            style={{ minWidth: 46, height: 44, padding: '0 14px', borderRadius: 13 }}
+            style={{
+              width: 38,
+              height: 38,
+              borderRadius: 11,
+              border: 'none',
+              background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)',
+              color: '#FFFFFF',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              flexShrink: 0,
+            }}
           >
-            <Send size={17} />
+            <Send size={16} />
           </button>
         </form>
       </div>

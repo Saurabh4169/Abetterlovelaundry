@@ -387,6 +387,12 @@ export function App() {
           selectedServiceId={selectedServiceId}
           onSelectService={setSelectedServiceId}
           addresses={addresses}
+          onAddAddress={(addr) => {
+            const created = { ...addr, id: `addr-${Date.now()}` };
+            setAddresses((prev) => [...prev, created]);
+            showToast('New address saved.');
+            return created;
+          }}
           cart={cart}
           onUpdateCart={handleUpdateCart}
           onClearCart={() => setCart({})}
@@ -419,7 +425,11 @@ export function App() {
             onSelectService={setSelectedServiceId}
             onSchedulePickup={(svcId) => {
               if (svcId) setSelectedServiceId(svcId);
-              setSubView('schedule');
+              if (cartCount === 0) {
+                setSubView('prices');
+              } else {
+                setSubView('schedule');
+              }
             }}
             onOpenPriceList={() => setSubView('prices')}
             onOpenSubscribe={() => {

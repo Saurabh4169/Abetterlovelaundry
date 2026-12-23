@@ -1,54 +1,104 @@
 import { useState } from 'react';
 import {
-  BellRing,
   CalendarClock,
-  CheckCircle2,
+  Check,
   ClipboardList,
-  PackageCheck,
+  Download,
+  FileText,
+  Package,
   RefreshCw,
   Star,
-  Truck,
+  X,
   XCircle,
   Sparkles,
 } from 'lucide-react';
 import { PICKUP_DAYS } from '../data/tumbledryData';
 
 const STAGES = [
-  { key: 'picked', en: 'Picked Up', hi: 'पिकअप हो गया' },
-  { key: 'cleaning', en: 'Cleaning', hi: 'सफाई जारी' },
+  { key: 'picked', en: 'Picked Up', hi: 'पिकअप' },
+  { key: 'cleaning', en: 'Cleaning', hi: 'सफाई' },
   { key: 'ready', en: 'Ready', hi: 'तैयार' },
   { key: 'delivered', en: 'Delivered', hi: 'डिलीवर' },
 ];
 
-const FEEDBACK_TAGS = ['Fresh Fragrance', '99% Stain Removed', 'On-Time Pickup', 'Crisp Finish'];
+const FEEDBACK_TAGS = ['Fresh Scent', 'Spotless', 'On-Time', 'Crisp Fold'];
+
+const fmt = (n) => {
+  const num = Number(n || 0);
+  return Number.isInteger(num) ? `$${num}` : `$${num.toFixed(2)}`;
+};
+
+function triggerReceiptDownload(order) {
+  const receiptHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Receipt - ${order.id} | Abetterlovelaundry</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F2F8FC; color: #0F2334; margin: 0; padding: 32px 16px; }
+    .card { max-width: 440px; margin: 0 auto; background: #fff; border-radius: 18px; border: 1px solid #D9E8F3; padding: 28px; box-shadow: 0 10px 28px rgba(12,74,110,0.08); }
+    .brand { font-size: 20px; font-weight: 800; color: #0C4A6E; margin: 0; }
+    .brand span { color: #0EA5E9; }
+    .brand em { color: #EC4899; font-style: normal; }
+    .sub { font-size: 11px; letter-spacing: 1.2px; color: #64748B; text-transform: uppercase; margin: 4px 0 18px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 13.5px; border-bottom: 1px solid #EEF2F6; }
+    .row strong { text-align: right; }
+    .total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; color: #0284C7; padding-top: 14px; margin-top: 6px; }
+    .badge { display: inline-block; background: #E0F2FE; color: #0369A1; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; margin-bottom: 12px; }
+    .footer { text-align: center; font-size: 11.5px; color: #64748B; margin-top: 22px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 class="brand">Abetter<span>love</span><em>laundry</em></h1>
+    <div class="sub">Wash &amp; Ironing • Saint Petersburg, FL</div>
+    <div class="badge">PAID • COMPLETED</div>
+    <div class="row"><span>Order ID</span><strong>#${order.id}</strong></div>
+    <div class="row"><span>Services</span><strong>${order.serviceName}</strong></div>
+    <div class="row"><span>Items</span><strong>${order.itemsSummary}</strong></div>
+    <div class="row"><span>Pickup Date</span><strong>${order.dateLabel} • ${order.slot}</strong></div>
+    <div class="row"><span>Delivery</span><strong>${order.deliverySpeed || 'Standard'}</strong></div>
+    <div class="row"><span>Address</span><strong>${order.addressLabel || 'Saint Petersburg, FL'}</strong></div>
+    <div class="row"><span>Payment Method</span><strong>${order.paymentMethod || 'Card'}</strong></div>
+    <div class="total"><span>Total Paid</span><span>${fmt(order.totalAmount)}</span></div>
+    <div class="footer">
+      Thank you for choosing A Better Love Laundry!<br/>
+      +1 727-601-2317 • Abetterlovelaundry@gmail.com
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const blob = new Blob([receiptHtml], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Abetterlovelaundry-Receipt-${order.id}.html`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 
 export function OrdersScreen({
   lang,
   strings,
   orders,
-  onAdvanceOrderStage,
   onRescheduleOrder,
   onCancelOrder,
   onSubmitFeedback,
 }) {
-  const [statusTab, setStatusTab] = useState('pending'); // 'pending' | 'completed'
-  const [recordTab, setRecordTab] = useState('pickup'); // 'pickup' | 'dropoff'
+  const [statusTab, setStatusTab] = useState('pending');
+  const [expandedOrderId, setExpandedOrderId] = useState(null);
   const [rescheduleTarget, setRescheduleTarget] = useState(null);
+  const [receiptOrder, setReceiptOrder] = useState(null);
   const [newDay, setNewDay] = useState(PICKUP_DAYS[1].label);
-  const [newSlot, setNewSlot] = useState('6–8 PM');
-
-  // Feedback draft state keyed by order id
+  const [newSlot, setNewSlot] = useState('4–6 PM');
   const [ratingDrafts, setRatingDrafts] = useState({});
 
   const pendingOrders = orders.filter((o) => o.status === 'pending');
   const completedOrders = orders.filter((o) => o.status === 'completed');
-  const visibleOrders = (statusTab === 'pending' ? pendingOrders : completedOrders).filter(
-    (o) => o.type === recordTab
-  );
-
-  const processingCount = pendingOrders.filter((o) => o.stage === 1).length;
-  const readyCount = pendingOrders.filter((o) => o.stage === 2).length;
-  const totalDue = pendingOrders.reduce((sum, o) => sum + (o.dueAmount || 0), 0);
+  const visibleOrders = statusTab === 'pending' ? pendingOrders : completedOrders;
 
   const getDraft = (orderId) =>
     ratingDrafts[orderId] || { rating: 0, tags: [], comment: '' };
@@ -61,18 +111,18 @@ export function OrdersScreen({
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      {/* Pending / Completed Tabs */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
+      {/* Clean Slim Tabs */}
       <div
         role="tablist"
         aria-label="Order status tabs"
         style={{
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
-          gap: 6,
+          gap: 3,
           background: '#FFFFFF',
-          padding: 5,
-          borderRadius: 15,
+          padding: 3,
+          borderRadius: 11,
           border: '1px solid var(--td-border)',
         }}
       >
@@ -89,13 +139,13 @@ export function OrdersScreen({
               aria-selected={active}
               onClick={() => setStatusTab(tab.id)}
               style={{
-                minHeight: 42,
-                borderRadius: 11,
+                minHeight: 32,
+                borderRadius: 8,
                 border: 'none',
-                background: active ? 'var(--td-lime-soft)' : 'transparent',
-                color: active ? 'var(--td-lime-deep)' : 'var(--td-text-secondary)',
+                background: active ? '#E0F2FE' : 'transparent',
+                color: active ? '#0C4A6E' : '#64748B',
                 fontWeight: active ? 800 : 600,
-                fontSize: 13.5,
+                fontSize: 12,
                 cursor: 'pointer',
               }}
             >
@@ -105,305 +155,357 @@ export function OrdersScreen({
         })}
       </div>
 
-      {/* Pending Summary Counts: Orders, Processing, Due (₹0.00), Ready */}
-      {statusTab === 'pending' && (
+      {/* Orders List */}
+      {visibleOrders.length === 0 ? (
         <div
-          className="card"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: 8,
-            padding: '12px 10px',
+            background: '#FFFFFF',
+            borderRadius: 20,
+            border: '1px solid var(--td-border)',
             textAlign: 'center',
+            padding: '38px 18px',
           }}
         >
-          {[
-            { label: lang === 'en' ? 'Orders' : 'ऑर्डर्स', value: pendingOrders.length },
-            { label: lang === 'en' ? 'Processing' : 'प्रोसेसिंग', value: processingCount },
-            { label: lang === 'en' ? 'Due' : 'बकाया', value: `$${totalDue.toFixed(2)}` },
-            { label: lang === 'en' ? 'Ready' : 'तैयार', value: readyCount },
-          ].map((kpi) => (
-            <div
-              key={kpi.label}
-              style={{
-                background: 'var(--td-surface-alt)',
-                borderRadius: 12,
-                padding: '8px 4px',
-                border: '1px solid var(--td-border)',
-              }}
-            >
-              <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--td-text)' }}>{kpi.value}</div>
-              <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--td-text-secondary)' }}>
-                {kpi.label}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Pickups & Drop Offs Sub-Tabs */}
-      <div style={{ display: 'flex', gap: 8 }}>
-        {[
-          { id: 'pickup', label: strings.pickups, icon: Truck },
-          { id: 'dropoff', label: strings.dropOffs, icon: PackageCheck },
-        ].map((sub) => {
-          const Icon = sub.icon;
-          const active = recordTab === sub.id;
-          return (
-            <button
-              key={sub.id}
-              type="button"
-              onClick={() => setRecordTab(sub.id)}
-              style={{
-                flex: 1,
-                minHeight: 42,
-                borderRadius: 12,
-                border: active ? '1.5px solid var(--td-lime-dark)' : '1px solid var(--td-border)',
-                background: active ? '#FFFFFF' : 'var(--td-surface-alt)',
-                color: active ? 'var(--td-lime-dark)' : 'var(--td-text-secondary)',
-                fontWeight: 700,
-                fontSize: 13,
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 6,
-                cursor: 'pointer',
-              }}
-            >
-              <Icon size={15} />
-              {sub.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Orders List or "No records found" */}
-      {visibleOrders.length === 0 ? (
-        <div className="card" style={{ textAlign: 'center', padding: '32px 16px' }}>
-          <ClipboardList size={34} color="#5C6B57" style={{ marginBottom: 8 }} />
-          <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--td-text)' }}>
+          <ClipboardList size={30} color="#94A3B8" style={{ marginBottom: 8 }} />
+          <div style={{ fontSize: 14.5, fontWeight: 700, color: 'var(--td-text)' }}>
             {strings.noRecords}
           </div>
-          <p style={{ margin: '4px 0 0', fontSize: 12.5, color: 'var(--td-text-secondary)' }}>
-            {recordTab === 'dropoff'
-              ? lang === 'en'
-                ? 'Walk-in store drop-offs will appear here once logged.'
-                : 'स्टोर ड्रॉप-ऑफ यहाँ दिखाई देंगे।'
-              : lang === 'en'
-                ? 'Book a pickup from Home to see live tracking here.'
-                : 'लाइव ट्रैकिंग देखने के लिए होम से पिकअप बुक करें।'}
-          </p>
         </div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
           {visibleOrders.map((order) => {
             const draft = getDraft(order.id);
+            const progressPct = Math.min(100, Math.round((order.stage / 3) * 100));
+            const currentStageLabel = STAGES[order.stage]?.[lang] || STAGES[0][lang];
+            const isCompleted = order.status === 'completed';
+            const servicePills = order.serviceName
+              ? order.serviceName.split('+').map((s) => s.trim()).filter(Boolean)
+              : ['Laundry'];
+
             return (
-              <article key={order.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {/* Header row */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                  <div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <span style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--td-text)' }}>
-                        {order.id}
+              <article
+                key={order.id}
+                style={{
+                  background: '#FFFFFF',
+                  borderRadius: 18,
+                  border: '1px solid rgba(185, 212, 232, 0.72)',
+                  boxShadow: '0 6px 20px rgba(12, 74, 110, 0.05)',
+                  padding: '14px 15px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 11,
+                }}
+              >
+                {/* Row 1: ID + Status pill | Price */}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                    <div
+                      style={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: 11,
+                        background: '#E0F2FE',
+                        color: '#0284C7',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Package size={18} strokeWidth={2.1} />
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
+                      <span style={{ fontSize: 14.5, fontWeight: 800, color: '#0F2334' }}>
+                        #{order.id}
                       </span>
                       <span
                         style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 4,
                           fontSize: 10.5,
-                          fontWeight: 800,
+                          fontWeight: 700,
                           padding: '2px 8px',
                           borderRadius: 99,
-                          background: order.status === 'completed' ? 'var(--td-success-soft)' : 'var(--td-amber-soft)',
-                          color: order.status === 'completed' ? 'var(--td-success)' : 'var(--td-amber-dark)',
+                          background: isCompleted ? '#E0F2FE' : '#FDF2F8',
+                          color: isCompleted ? '#0369A1' : '#BE185D',
                         }}
                       >
-                        {order.serviceName}
+                        <span
+                          style={{
+                            width: 5,
+                            height: 5,
+                            borderRadius: 99,
+                            background: isCompleted ? '#0284C7' : '#EC4899',
+                          }}
+                        />
+                        {isCompleted ? 'Completed' : currentStageLabel}
                       </span>
                     </div>
-                    <div style={{ fontSize: 12, color: 'var(--td-text-secondary)', marginTop: 3 }}>
-                      {order.storeName}
-                    </div>
                   </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--td-lime-dark)' }}>
-                      ${order.totalAmount}
-                    </div>
-                    <div style={{ fontSize: 11, color: 'var(--td-text-secondary)' }}>
-                      {order.paymentMethod}
-                    </div>
+
+                  <div style={{ fontSize: 17, fontWeight: 800, color: '#0F2334', flexShrink: 0 }}>
+                    {fmt(order.totalAmount)}
                   </div>
                 </div>
 
-                {/* Items & Slot */}
-                <div
+                {/* Row 2: Single-line Items + Pickup Slot (tap to expand full list) */}
+                <button
+                  type="button"
+                  onClick={() => setExpandedOrderId(expandedOrderId === order.id ? null : order.id)}
                   style={{
-                    background: 'var(--td-surface-alt)',
-                    borderRadius: 12,
+                    width: '100%',
+                    textAlign: 'left',
+                    background: '#F6FAFD',
+                    border: 'none',
+                    borderRadius: 11,
                     padding: '9px 11px',
-                    fontSize: 12.5,
-                    color: 'var(--td-text)',
+                    cursor: 'pointer',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 4,
                   }}
                 >
-                  <div>
-                    <strong>{lang === 'en' ? 'Items:' : 'कपड़े:'}</strong> {order.itemsSummary}
+                  <div
+                    style={{
+                      fontSize: 12.5,
+                      fontWeight: 600,
+                      color: '#334155',
+                      whiteSpace: expandedOrderId === order.id ? 'normal' : 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
+                    {order.itemsSummary}
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--td-text-secondary)' }}>
-                    <CalendarClock size={14} color="#3F6212" />
-                    <span>
-                      {order.dateLabel}, {order.slot} • {order.deliverySpeed}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, color: '#64748B', fontWeight: 500 }}>
+                      <CalendarClock size={12.5} color="#0284C7" />
+                      {order.dateLabel} · {order.slot}
+                    </span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: '#0284C7', flexShrink: 0 }}>
+                      {servicePills.length > 1
+                        ? `${servicePills.length} services`
+                        : servicePills[0]}
                     </span>
                   </div>
-                </div>
+                  {expandedOrderId === order.id && servicePills.length > 1 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginTop: 4 }}>
+                      {servicePills.map((sp) => (
+                        <span
+                          key={sp}
+                          style={{
+                            fontSize: 10.5,
+                            fontWeight: 700,
+                            padding: '2px 8px',
+                            borderRadius: 99,
+                            background: '#FFFFFF',
+                            color: '#0369A1',
+                            border: '1px solid rgba(14, 165, 233, 0.25)',
+                          }}
+                        >
+                          {sp}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </button>
 
-                {/* 4-Step Order Tracker */}
-                <div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 4 }}>
-                    {STAGES.map((st, idx) => {
-                      const done = order.stage >= idx;
-                      const current = order.stage === idx && order.status === 'pending';
-                      return (
-                        <div key={st.key} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 4 }}>
-                          <div
-                            style={{
-                              width: '100%',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              position: 'relative',
-                            }}
-                          >
+                {/* Pending Order: Progress Tracker + Actions */}
+                {!isCompleted ? (
+                  <>
+                    <div style={{ position: 'relative', padding: '2px 0' }}>
+                      <div
+                        aria-hidden="true"
+                        style={{
+                          position: 'absolute',
+                          top: 12,
+                          left: '12.5%',
+                          right: '12.5%',
+                          height: 3,
+                          borderRadius: 99,
+                          background: '#E2E8F0',
+                          zIndex: 0,
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: `${progressPct}%`,
+                            height: '100%',
+                            borderRadius: 99,
+                            background: 'linear-gradient(90deg, #38BDF8 0%, #0284C7 100%)',
+                          }}
+                        />
+                      </div>
+
+                      <div
+                        style={{
+                          position: 'relative',
+                          zIndex: 1,
+                          display: 'grid',
+                          gridTemplateColumns: 'repeat(4, 1fr)',
+                          gap: 4,
+                        }}
+                      >
+                        {STAGES.map((st, idx) => {
+                          const done = order.stage >= idx;
+                          const current = order.stage === idx;
+                          return (
                             <div
+                              key={st.key}
                               style={{
-                                width: 26,
-                                height: 26,
-                                borderRadius: 99,
-                                background: done ? 'var(--td-lime-dark)' : '#E2E8DF',
-                                color: done ? '#FFFFFF' : '#5C6B57',
                                 display: 'flex',
+                                flexDirection: 'column',
                                 alignItems: 'center',
-                                justifyContent: 'center',
-                                fontSize: 11,
-                                fontWeight: 800,
-                                boxShadow: current ? '0 0 0 4px rgba(151, 201, 29, 0.28)' : 'none',
+                                textAlign: 'center',
+                                gap: 5,
                               }}
                             >
-                              {done ? <CheckCircle2 size={15} /> : idx + 1}
+                              <div
+                                style={{
+                                  width: 22,
+                                  height: 22,
+                                  borderRadius: 99,
+                                  background: done ? '#0284C7' : '#FFFFFF',
+                                  border: done ? '2px solid #0284C7' : '2px solid #CBD5E1',
+                                  color: done ? '#FFFFFF' : '#94A3B8',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  fontSize: 10,
+                                  fontWeight: 800,
+                                  boxShadow: current ? '0 0 0 4px rgba(56, 189, 248, 0.25)' : 'none',
+                                }}
+                              >
+                                {done ? <Check size={12} strokeWidth={3} /> : idx + 1}
+                              </div>
+                              <span
+                                style={{
+                                  fontSize: 10,
+                                  fontWeight: done ? 700 : 500,
+                                  color: done ? '#0F2334' : '#94A3B8',
+                                }}
+                              >
+                                {st[lang]}
+                              </span>
                             </div>
-                          </div>
-                          <span
-                            style={{
-                              fontSize: 10.5,
-                              fontWeight: done ? 800 : 600,
-                              color: done ? 'var(--td-lime-deep)' : 'var(--td-text-secondary)',
-                              lineHeight: 1.2,
-                            }}
-                          >
-                            {st[lang]}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+                          );
+                        })}
+                      </div>
+                    </div>
 
-                {/* Actions for Pending Orders (Push Notification Simulator + Reschedule/Cancel) */}
-                {order.status === 'pending' && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                    <button
-                      type="button"
-                      className="btn-secondary"
-                      onClick={() => onAdvanceOrderStage(order.id)}
-                      style={{
-                        width: '100%',
-                        borderColor: 'var(--td-lime)',
-                        background: 'var(--td-lime-soft)',
-                        color: 'var(--td-lime-deep)',
-                      }}
-                    >
-                      <BellRing size={15} />
-                      {lang === 'en' ? 'Next Stage' : 'अगला चरण'}
-                    </button>
-
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 8 }}>
                       <button
                         type="button"
-                        className="btn-secondary"
                         onClick={() => {
                           setRescheduleTarget(order);
                           setNewDay(PICKUP_DAYS[1].label);
-                          setNewSlot('6–8 PM');
+                          setNewSlot('4–6 PM');
+                        }}
+                        style={{
+                          minHeight: 36,
+                          borderRadius: 10,
+                          border: 'none',
+                          background: '#E0F2FE',
+                          color: '#0369A1',
+                          fontSize: 12,
+                          fontWeight: 700,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: 5,
+                          cursor: 'pointer',
                         }}
                       >
-                        <RefreshCw size={14} />
-                        {lang === 'en' ? 'Reschedule' : 'समय बदलें'}
+                        <RefreshCw size={13} /> Reschedule
                       </button>
                       <button
                         type="button"
-                        className="btn-secondary"
                         onClick={() => onCancelOrder(order.id)}
-                        style={{ color: 'var(--td-danger)', borderColor: '#FECACA' }}
-                      >
-                        <XCircle size={14} />
-                        {lang === 'en' ? 'Cancel' : 'रद्द करें'}
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {/* Post-Delivery Rating & Feedback (Improvement #15) */}
-                {order.status === 'completed' && (
-                  <div
-                    style={{
-                      borderTop: '1px dashed var(--td-border)',
-                      paddingTop: 10,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 8,
-                    }}
-                  >
-                    {order.rating > 0 ? (
-                      <div
                         style={{
-                          background: 'var(--td-lime-soft)',
-                          borderRadius: 12,
-                          padding: '10px 12px',
-                          display: 'flex',
+                          minHeight: 36,
+                          borderRadius: 10,
+                          border: '1px solid #FECACA',
+                          background: '#FFFFFF',
+                          color: '#DC2626',
+                          fontSize: 12,
+                          fontWeight: 700,
+                          display: 'inline-flex',
                           alignItems: 'center',
-                          justifyContent: 'space-between',
-                          gap: 8,
+                          justifyContent: 'center',
+                          gap: 5,
+                          cursor: 'pointer',
                         }}
                       >
-                        <div>
-                          <div style={{ fontSize: 12.5, fontWeight: 800, color: 'var(--td-lime-deep)' }}>
-                            {lang === 'en' ? 'Thanks for your rating!' : 'आपकी रेटिंग के लिए धन्यवाद!'}
-                          </div>
-                          {order.feedback && (
-                            <div style={{ fontSize: 12, color: 'var(--td-text-secondary)', marginTop: 2 }}>
-                              “{order.feedback}”
-                            </div>
-                          )}
-                        </div>
+                        <XCircle size={13} /> Cancel
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  /* Completed Order: Receipt Actions + Rating */
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 8 }}>
+                      <button
+                        type="button"
+                        onClick={() => setReceiptOrder(order)}
+                        style={{
+                          minHeight: 36,
+                          borderRadius: 10,
+                          border: '1px solid var(--td-border-strong)',
+                          background: '#FFFFFF',
+                          color: '#0F2334',
+                          fontSize: 12,
+                          fontWeight: 700,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: 5,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <FileText size={13.5} /> View Receipt
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => triggerReceiptDownload(order)}
+                        style={{
+                          minHeight: 36,
+                          borderRadius: 10,
+                          border: 'none',
+                          background: 'linear-gradient(135deg, #0EA5E9 0%, #0284C7 100%)',
+                          color: '#FFFFFF',
+                          fontSize: 12,
+                          fontWeight: 700,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: 5,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <Download size={13.5} /> Download Receipt
+                      </button>
+                    </div>
+
+                    {order.rating > 0 ? (
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 2 }}>
+                        <span style={{ fontSize: 11.5, fontWeight: 700, color: '#0369A1' }}>Your Rating</span>
                         <div style={{ display: 'flex', gap: 2 }}>
                           {[1, 2, 3, 4, 5].map((s) => (
                             <Star
                               key={s}
-                              size={15}
-                              fill={s <= order.rating ? '#FBB016' : 'none'}
-                              color={s <= order.rating ? '#FBB016' : '#CBD5E1'}
+                              size={14}
+                              fill={s <= order.rating ? '#EC4899' : 'none'}
+                              color={s <= order.rating ? '#EC4899' : '#CBD5E1'}
                             />
                           ))}
                         </div>
                       </div>
                     ) : (
-                      <>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 7, paddingTop: 2 }}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <span style={{ fontSize: 12.5, fontWeight: 800 }}>
-                            {lang === 'en' ? 'Rate your experience' : 'अपना अनुभव रेट करें'}
-                          </span>
-                          <div style={{ display: 'flex', gap: 4 }}>
+                          <span style={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>Rate experience</span>
+                          <div style={{ display: 'flex', gap: 2 }}>
                             {[1, 2, 3, 4, 5].map((star) => (
                               <button
                                 key={star}
@@ -411,8 +513,8 @@ export function OrdersScreen({
                                 aria-label={`Rate ${star} stars`}
                                 onClick={() => setDraft(order.id, { rating: star })}
                                 style={{
-                                  width: 34,
-                                  height: 34,
+                                  width: 28,
+                                  height: 28,
                                   border: 'none',
                                   background: 'transparent',
                                   cursor: 'pointer',
@@ -423,9 +525,9 @@ export function OrdersScreen({
                                 }}
                               >
                                 <Star
-                                  size={22}
-                                  fill={star <= draft.rating ? '#FBB016' : 'none'}
-                                  color={star <= draft.rating ? '#FBB016' : '#94A3B8'}
+                                  size={18}
+                                  fill={star <= draft.rating ? '#EC4899' : 'none'}
+                                  color={star <= draft.rating ? '#EC4899' : '#94A3B8'}
                                 />
                               </button>
                             ))}
@@ -434,7 +536,7 @@ export function OrdersScreen({
 
                         {draft.rating > 0 && (
                           <>
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                               {FEEDBACK_TAGS.map((tag) => {
                                 const picked = draft.tags.includes(tag);
                                 return (
@@ -448,13 +550,13 @@ export function OrdersScreen({
                                       setDraft(order.id, { tags: next });
                                     }}
                                     style={{
-                                      minHeight: 32,
-                                      padding: '4px 10px',
+                                      minHeight: 28,
+                                      padding: '2px 9px',
                                       borderRadius: 99,
-                                      border: picked ? '1.5px solid var(--td-lime-dark)' : '1px solid var(--td-border)',
-                                      background: picked ? 'var(--td-lime-soft)' : '#FFFFFF',
-                                      color: picked ? 'var(--td-lime-deep)' : 'var(--td-text-secondary)',
-                                      fontSize: 11.5,
+                                      border: picked ? '1.5px solid #0284C7' : '1px solid var(--td-border)',
+                                      background: picked ? '#E0F2FE' : '#FFFFFF',
+                                      color: picked ? '#0C4A6E' : '#64748B',
+                                      fontSize: 11,
                                       fontWeight: 700,
                                       cursor: 'pointer',
                                     }}
@@ -464,30 +566,17 @@ export function OrdersScreen({
                                 );
                               })}
                             </div>
-                            <input
-                              type="text"
-                              value={draft.comment}
-                              onChange={(e) => setDraft(order.id, { comment: e.target.value })}
-                              placeholder={lang === 'en' ? 'Add a quick note (optional)...' : 'टिप्पणी लिखें (वैकल्पिक)...'}
-                              style={{
-                                minHeight: 40,
-                                padding: '0 12px',
-                                borderRadius: 10,
-                                border: '1px solid var(--td-border-strong)',
-                                fontSize: 13,
-                              }}
-                            />
                             <button
                               type="button"
                               className="btn-primary"
+                              style={{ minHeight: 36, fontSize: 12.5, borderRadius: 10 }}
                               onClick={() => onSubmitFeedback(order.id, draft.rating, draft.comment, draft.tags)}
                             >
-                              <Sparkles size={15} />
-                              {lang === 'en' ? 'Submit Feedback' : 'फ़ीडबैक भेजें'}
+                              <Sparkles size={13} /> Submit Rating
                             </button>
                           </>
                         )}
-                      </>
+                      </div>
                     )}
                   </div>
                 )}
@@ -497,27 +586,101 @@ export function OrdersScreen({
         </div>
       )}
 
-      {/* Reschedule Sheet (Improvement #9) */}
+      {/* In-App Receipt Preview Modal */}
+      {receiptOrder && (
+        <div className="sheet-backdrop" onClick={() => setReceiptOrder(null)}>
+          <div className="sheet-panel" onClick={(e) => e.stopPropagation()} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div>
+                <h2 style={{ margin: 0, fontSize: 17.5, fontWeight: 800, color: '#0C4A6E' }}>
+                  Receipt #{receiptOrder.id}
+                </h2>
+                <span style={{ fontSize: 11.5, color: '#64748B' }}>
+                  Abetterlovelaundry • Saint Petersburg, FL
+                </span>
+              </div>
+              <button
+                type="button"
+                aria-label="Close receipt"
+                onClick={() => setReceiptOrder(null)}
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 9,
+                  border: '1px solid var(--td-border)',
+                  background: '#FFFFFF',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13 }}>
+              {[
+                ['Status', 'Completed & Paid'],
+                ['Services', receiptOrder.serviceName],
+                ['Items', receiptOrder.itemsSummary],
+                ['Pickup', `${receiptOrder.dateLabel} · ${receiptOrder.slot}`],
+                ['Delivery', receiptOrder.deliverySpeed || 'Standard'],
+                ['Payment', receiptOrder.paymentMethod || 'Card'],
+              ].map(([k, v]) => (
+                <div
+                  key={k}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                    paddingBottom: 7,
+                    borderBottom: '1px solid #EEF2F6',
+                  }}
+                >
+                  <span style={{ color: '#64748B', flexShrink: 0 }}>{k}</span>
+                  <strong style={{ color: '#0F2334', textAlign: 'right' }}>{v}</strong>
+                </div>
+              ))}
+              <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 4, fontSize: 16.5, fontWeight: 800 }}>
+                <span>Total Paid</span>
+                <span style={{ color: '#0284C7' }}>{fmt(receiptOrder.totalAmount)}</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="btn-primary"
+              style={{ width: '100%', minHeight: 42, borderRadius: 12 }}
+              onClick={() => triggerReceiptDownload(receiptOrder)}
+            >
+              <Download size={16} /> Download Receipt
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Reschedule Sheet */}
       {rescheduleTarget && (
         <div className="sheet-backdrop" onClick={() => setRescheduleTarget(null)}>
           <div className="sheet-panel" onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800 }}>
-              Reschedule Pickup ({rescheduleTarget.id})
+            <h2 style={{ margin: '0 0 12px', fontSize: 17, fontWeight: 800 }}>
+              Reschedule #{rescheduleTarget.id}
             </h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <label style={{ fontSize: 12.5, fontWeight: 700 }}>
-                Select New Date
+              <label style={{ fontSize: 12, fontWeight: 700 }}>
+                New Date
                 <select
                   value={newDay}
                   onChange={(e) => setNewDay(e.target.value)}
                   style={{
                     width: '100%',
-                    minHeight: 44,
+                    minHeight: 42,
                     marginTop: 4,
                     borderRadius: 12,
                     border: '1.5px solid var(--td-border-strong)',
                     padding: '0 10px',
-                    fontSize: 14,
+                    fontSize: 13.5,
                     fontWeight: 700,
                   }}
                 >
@@ -530,17 +693,18 @@ export function OrdersScreen({
               </label>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                {['4–6 PM', '6–8 PM'].map((slot) => (
+                {['9–11 AM', '4–6 PM'].map((slot) => (
                   <button
                     key={slot}
                     type="button"
                     onClick={() => setNewSlot(slot)}
                     style={{
-                      minHeight: 44,
-                      borderRadius: 12,
-                      border: newSlot === slot ? '2px solid var(--td-lime-dark)' : '1px solid var(--td-border)',
-                      background: newSlot === slot ? 'var(--td-lime-soft)' : '#FFFFFF',
-                      fontWeight: 800,
+                      minHeight: 40,
+                      borderRadius: 11,
+                      border: newSlot === slot ? '2px solid #0284C7' : '1px solid var(--td-border)',
+                      background: newSlot === slot ? '#E0F2FE' : '#FFFFFF',
+                      fontWeight: 700,
+                      fontSize: 13,
                       cursor: 'pointer',
                     }}
                   >
@@ -549,13 +713,14 @@ export function OrdersScreen({
                 ))}
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 6 }}>
-                <button type="button" className="btn-secondary" onClick={() => setRescheduleTarget(null)}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 4 }}>
+                <button type="button" className="btn-secondary" style={{ minHeight: 40 }} onClick={() => setRescheduleTarget(null)}>
                   Cancel
                 </button>
                 <button
                   type="button"
                   className="btn-primary"
+                  style={{ minHeight: 40 }}
                   onClick={() => {
                     onRescheduleOrder(rescheduleTarget.id, newDay, newSlot);
                     setRescheduleTarget(null);

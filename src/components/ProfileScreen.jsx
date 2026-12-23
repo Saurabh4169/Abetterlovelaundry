@@ -333,37 +333,37 @@ export function ProfileScreen({
         </div>
       )}
 
-      {/* Top Profile Card */}
+      {/* Top Profile Card — Flagship Brand Gradient Hero */}
       <section
         aria-label="User Profile Summary"
         style={{
-          background: 'linear-gradient(145deg, #FFFFFF 0%, #F1FAD9 100%)',
-          borderRadius: 24,
-          border: '1px solid var(--td-border)',
-          boxShadow: 'var(--td-shadow-md)',
-          padding: '16px',
+          background: 'linear-gradient(135deg, #0C4A6E 0%, #0284C7 65%, #38BDF8 100%)',
+          borderRadius: 20,
+          boxShadow: '0 10px 26px rgba(12, 74, 110, 0.2)',
+          padding: '15px 15px 13px',
           display: 'flex',
           flexDirection: 'column',
-          gap: 14,
+          gap: 12,
+          color: '#FFFFFF',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-          {/* Square rounded avatar with camera badge */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          {/* Circular Avatar with crisp white ring */}
           <div style={{ position: 'relative', flexShrink: 0 }}>
             <div
               style={{
-                width: 60,
-                height: 60,
-                borderRadius: 16,
-                background: 'linear-gradient(135deg, #8EC31B 0%, #63960D 100%)',
+                width: 52,
+                height: 52,
+                borderRadius: 99,
+                background: 'rgba(255, 255, 255, 0.22)',
+                border: '2px solid rgba(255, 255, 255, 0.78)',
                 color: '#FFFFFF',
-                fontSize: 24,
+                fontSize: 21,
                 fontWeight: 800,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 overflow: 'hidden',
-                boxShadow: '0 6px 14px rgba(117, 168, 18, 0.25)',
               }}
             >
               {avatarUrl ? (
@@ -377,22 +377,21 @@ export function ProfileScreen({
               title="Change photo"
               style={{
                 position: 'absolute',
-                right: -4,
-                bottom: -4,
-                width: 24,
-                height: 24,
+                right: -2,
+                bottom: -2,
+                width: 20,
+                height: 20,
                 borderRadius: 99,
                 background: '#FFFFFF',
-                border: '1.5px solid var(--td-lime)',
-                color: '#3F6212',
+                color: '#0284C7',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                boxShadow: '0 2px 6px rgba(0,0,0,0.12)',
+                boxShadow: '0 2px 6px rgba(0,0,0,0.2)',
               }}
             >
-              <Camera size={13} />
+              <Camera size={11} />
               <input
                 type="file"
                 accept="image/*"
@@ -408,56 +407,45 @@ export function ProfileScreen({
             </label>
           </div>
 
-          {/* Name, Verified Shield, Address Subtitle, Wallet Badge */}
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
-              <h1
-                style={{
-                  margin: 0,
-                  fontSize: 16.5,
-                  fontWeight: 800,
-                  color: 'var(--td-text)',
-                  lineHeight: 1.25,
-                }}
-              >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+              <h1 style={{ margin: 0, fontSize: 16.5, fontWeight: 800, color: '#FFFFFF', lineHeight: 1.2 }}>
                 {profile.name}
               </h1>
-              <ShieldCheck size={17} color="#16A34A" fill="#DCFCE7" aria-label="Verified customer" />
+              <ShieldCheck size={15} color="#BAE6FD" aria-label="Verified customer" />
             </div>
-
             <p
               style={{
-                margin: '4px 0 8px',
-                fontSize: 12,
-                lineHeight: 1.4,
-                color: 'var(--td-text-secondary)',
+                margin: '3px 0 0',
+                fontSize: 11.5,
+                lineHeight: 1.3,
+                color: 'rgba(255, 255, 255, 0.85)',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
               }}
             >
               {primaryAddressText}
             </p>
-
             {activeSubscription && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    fontSize: 11,
-                    fontWeight: 800,
-                    padding: '4px 10px',
-                    borderRadius: 99,
-                    background: 'var(--td-amber-soft)',
-                    color: 'var(--td-amber-dark)',
-                    border: '1px solid #FBCFE8',
-                  }}
-                >
-                  Member Pass Active
-                </span>
-              </div>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  fontSize: 10,
+                  fontWeight: 800,
+                  padding: '2px 8px',
+                  borderRadius: 99,
+                  marginTop: 5,
+                  background: '#EC4899',
+                  color: '#FFFFFF',
+                }}
+              >
+                Member Pass Active
+              </span>
             )}
           </div>
 
-          {/* Edit Pencil Button */}
           <button
             type="button"
             onClick={() => {
@@ -467,12 +455,12 @@ export function ProfileScreen({
             aria-label="Edit profile"
             title="Edit Profile"
             style={{
-              width: 38,
-              height: 38,
-              borderRadius: 12,
-              border: '1px solid var(--td-border-strong)',
-              background: '#FFFFFF',
-              color: '#3F6212',
+              width: 34,
+              height: 34,
+              borderRadius: 10,
+              border: '1px solid rgba(255, 255, 255, 0.3)',
+              background: 'rgba(255, 255, 255, 0.16)',
+              color: '#FFFFFF',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -480,161 +468,262 @@ export function ProfileScreen({
               flexShrink: 0,
             }}
           >
-            <Pencil size={16} />
+            <Pencil size={15} />
           </button>
         </div>
 
-        {/* Thin Divider + Phone & Email rows */}
+        {/* Frosted Phone & Email Bar */}
         <div
           style={{
-            borderTop: '1px solid var(--td-border)',
-            paddingTop: 11,
+            borderTop: '1px solid rgba(255, 255, 255, 0.18)',
+            paddingTop: 10,
             display: 'flex',
-            flexDirection: 'column',
-            gap: 8,
+            flexWrap: 'wrap',
+            gap: '5px 14px',
+            fontSize: 11.5,
+            color: 'rgba(255, 255, 255, 0.94)',
+            fontWeight: 600,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 13, color: 'var(--td-text)' }}>
-            <Phone size={15} color="#475544" />
-            <span style={{ fontWeight: 600 }}>{profile.phone}</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 13, color: 'var(--td-text)' }}>
-            <Mail size={15} color="#475544" />
-            <span style={{ fontWeight: 600 }}>{profile.email}</span>
-          </div>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <Phone size={12.5} color="#BAE6FD" />
+            {profile.phone}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <Mail size={12.5} color="#BAE6FD" />
+            {profile.email}
+          </span>
         </div>
       </section>
 
-      {/* Section: QUICK ACTIONS */}
+      {/* Section: QUICK ACTIONS — Compact 2x2 Grid (exact preferred size) */}
       <div style={sectionLabelStyle}>QUICK ACTIONS</div>
-      <div style={listCardStyle}>
-        {activityRows.map((row, idx) => {
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        {activityRows.map((row) => {
           const Icon = row.icon;
+          const shortTitle =
+            row.id === 'offers' ? 'Offers'
+            : row.id === 'request-pickup' ? 'Book Pickup'
+            : row.id === 'my-orders' ? 'My Orders'
+            : 'Price List';
           return (
             <button
               key={row.id}
               type="button"
               onClick={row.onClick}
-              className="profile-row"
               style={{
-                borderBottom: idx < activityRows.length - 1 ? '1px solid var(--td-border)' : 'none',
+                background: '#FFFFFF',
+                border: '1px solid var(--td-border)',
+                borderRadius: 14,
+                padding: '10px 11px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 8,
+                cursor: 'pointer',
+                textAlign: 'left',
+                boxShadow: '0 2px 8px rgba(12, 74, 110, 0.04)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
                 <div
                   style={{
-                    width: 42,
-                    height: 42,
-                    borderRadius: 12,
-                    background: row.tileBg,
-                    color: row.iconColor,
+                    width: 32,
+                    height: 32,
+                    borderRadius: 9,
+                    background: row.id === 'offers' ? '#FCE7F3' : '#E0F2FE',
+                    color: row.id === 'offers' ? '#BE185D' : '#0284C7',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
                   }}
                 >
-                  <Icon size={19} strokeWidth={2} />
+                  <Icon size={16} strokeWidth={2.1} />
                 </div>
-                <span className="profile-row-title" style={{ fontSize: 14, fontWeight: 700 }}>
-                  {row.title}
+                <span style={{ fontSize: 12.5, fontWeight: 700, color: '#0F2334', whiteSpace: 'nowrap' }}>
+                  {shortTitle}
                 </span>
               </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {row.rightText && (
-                  <span style={{ fontSize: 13, fontWeight: 700, color: '#3F6212' }}>
-                    {row.rightText}
-                  </span>
-                )}
-                {typeof row.count === 'number' && (
-                  <span
-                    style={{
-                      fontSize: 12.5,
-                      fontWeight: 700,
-                      color: '#64748B',
-                      background: '#F1F5F9',
-                      padding: '2px 8px',
-                      borderRadius: 99,
-                    }}
-                  >
-                    {row.count}
-                  </span>
-                )}
-                <ChevronRight size={18} color="#94A3B8" className="profile-row-chevron" />
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Section: SUPPORT & SETTINGS */}
-      <div style={sectionLabelStyle}>SUPPORT &amp; SETTINGS</div>
-      <div style={listCardStyle}>
-        {preferenceRows.map((row, idx) => {
-          const Icon = row.icon;
-          return (
-            <button
-              key={row.id}
-              type="button"
-              onClick={row.onClick}
-              className={`profile-row ${row.isDanger ? 'profile-row-logout' : ''}`}
-              style={{
-                borderBottom: idx < preferenceRows.length - 1 ? '1px solid var(--td-border)' : 'none',
-                color: row.isDanger ? '#DC2626' : 'var(--td-text)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div
+              {typeof row.count === 'number' && (
+                <span
                   style={{
-                    width: 42,
-                    height: 42,
-                    borderRadius: 12,
-                    background: row.tileBg,
-                    color: row.iconColor,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    fontSize: 10.5,
+                    fontWeight: 800,
+                    color: '#0284C7',
+                    background: '#E0F2FE',
+                    padding: '1px 6px',
+                    borderRadius: 99,
                     flexShrink: 0,
                   }}
                 >
-                  <Icon size={19} strokeWidth={2} />
-                </div>
-                <span className="profile-row-title" style={{ fontSize: 14, fontWeight: 700 }}>
-                  {row.title}
+                  {row.count}
                 </span>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                {row.rightText && (
-                  <span style={{ fontSize: 12.5, fontWeight: 600, color: '#64748B' }}>
-                    {row.rightText}
-                  </span>
-                )}
-                {typeof row.count === 'number' && (
-                  <span
-                    style={{
-                      fontSize: 12.5,
-                      fontWeight: 700,
-                      color: '#64748B',
-                      background: '#F1F5F9',
-                      padding: '2px 8px',
-                      borderRadius: 99,
-                    }}
-                  >
-                    {row.count}
-                  </span>
-                )}
-                <ChevronRight
-                  size={18}
-                  color={row.isDanger ? '#DC2626' : '#94A3B8'}
-                  className="profile-row-chevron"
-                />
-              </div>
+              )}
             </button>
           );
         })}
       </div>
+
+      {/* Section: SUPPORT */}
+      <div style={sectionLabelStyle}>SUPPORT</div>
+      <div style={{ ...listCardStyle, borderRadius: 18 }}>
+        {preferenceRows
+          .filter((r) => ['live-chat', 'call-support', 'enquiry', 'track-enquiry'].includes(r.id))
+          .map((row, idx, arr) => {
+            const Icon = row.icon;
+            return (
+              <button
+                key={row.id}
+                type="button"
+                onClick={row.onClick}
+                className="profile-row"
+                style={{
+                  padding: '11.5px 14px',
+                  borderBottom: idx < arr.length - 1 ? '1px solid #EEF2F6' : 'none',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+                  <div
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 10,
+                      background: row.id === 'live-chat' ? '#E0F2FE' : '#F0F7FC',
+                      color: '#0284C7',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Icon size={17} strokeWidth={2} />
+                  </div>
+                  <span className="profile-row-title" style={{ fontSize: 13.5, fontWeight: 600 }}>
+                    {row.title}
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                  {row.id === 'live-chat' ? (
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 4,
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: '#0284C7',
+                        background: '#E0F2FE',
+                        padding: '2px 8px',
+                        borderRadius: 99,
+                      }}
+                    >
+                      <span style={{ width: 5, height: 5, borderRadius: 99, background: '#0EA5E9' }} />
+                      Online
+                    </span>
+                  ) : row.rightText ? (
+                    <span style={{ fontSize: 12, fontWeight: 600, color: '#64748B' }}>
+                      {row.rightText}
+                    </span>
+                  ) : null}
+                  {typeof row.count === 'number' && (
+                    <span
+                      style={{
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        color: '#0369A1',
+                        background: '#E0F2FE',
+                        padding: '2px 7px',
+                        borderRadius: 99,
+                      }}
+                    >
+                      {row.count}
+                    </span>
+                  )}
+                  <ChevronRight size={16} color="#94A3B8" className="profile-row-chevron" />
+                </div>
+              </button>
+            );
+          })}
+      </div>
+
+      {/* Section: PREFERENCES */}
+      <div style={sectionLabelStyle}>PREFERENCES</div>
+      <div style={{ ...listCardStyle, borderRadius: 18 }}>
+        {preferenceRows
+          .filter((r) => ['language', 'contact', 'settings'].includes(r.id))
+          .map((row, idx, arr) => {
+            const Icon = row.icon;
+            return (
+              <button
+                key={row.id}
+                type="button"
+                onClick={row.onClick}
+                className="profile-row"
+                style={{
+                  padding: '11.5px 14px',
+                  borderBottom: idx < arr.length - 1 ? '1px solid #EEF2F6' : 'none',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+                  <div
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 10,
+                      background: '#F0F7FC',
+                      color: '#0284C7',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Icon size={17} strokeWidth={2} />
+                  </div>
+                  <span className="profile-row-title" style={{ fontSize: 13.5, fontWeight: 600 }}>
+                    {row.title}
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+                  {row.rightText && (
+                    <span style={{ fontSize: 12, fontWeight: 600, color: '#64748B' }}>
+                      {row.rightText}
+                    </span>
+                  )}
+                  <ChevronRight size={16} color="#94A3B8" className="profile-row-chevron" />
+                </div>
+              </button>
+            );
+          })}
+      </div>
+
+      {/* Standalone Clean Logout Button */}
+      <button
+        type="button"
+        onClick={() => setActiveSheet('logout')}
+        style={{
+          width: '100%',
+          minHeight: 42,
+          borderRadius: 14,
+          border: '1px solid #FECACA',
+          background: '#FFFFFF',
+          color: '#DC2626',
+          fontSize: 13.5,
+          fontWeight: 700,
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 7,
+          cursor: 'pointer',
+          boxShadow: '0 2px 8px rgba(220, 38, 38, 0.05)',
+        }}
+      >
+        <LogOut size={16} />
+        <span>{lang === 'en' ? 'Logout' : 'लॉग आउट'}</span>
+      </button>
 
       <div style={{ height: 4 }} />
 

@@ -509,7 +509,7 @@ export function HomeScreen({
             </button>
           </div>
 
-          {/* Schedule Pickup Button — shown only when a service is selected or Tumble Bag has items */}
+          {/* Smart CTA: Select Items first when bag is empty, Schedule Pickup once items are added */}
           {(selectedServiceId || cartCount > 0) && (
             <button
               type="button"
@@ -521,13 +521,13 @@ export function HomeScreen({
                 background: 'linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%)',
               }}
             >
-              <CalendarClock size={18} />
+              {cartCount > 0 ? <CalendarClock size={18} /> : <ShoppingBag size={18} />}
               <span>
-                {selectedService && cartCount > 0
-                  ? `${strings.schedulePickup} • ${selectedService.shortName[lang]} + Bag (${cartCount})`
+                {cartCount > 0
+                  ? `${strings.schedulePickup} • Bag (${cartCount} • $${cartTotal})`
                   : selectedService
-                    ? `${strings.schedulePickup} • ${selectedService.shortName[lang]}`
-                    : `${strings.schedulePickup} • Bag (${cartCount} • $${cartTotal})`}
+                    ? `Select Items • ${selectedService.shortName[lang]}`
+                    : strings.schedulePickup}
               </span>
             </button>
           )}
@@ -589,15 +589,15 @@ export function HomeScreen({
           style={{
             position: 'relative',
             overflow: 'hidden',
-            borderRadius: 22,
-            padding: '18px 16px 16px',
+            borderRadius: 18,
+            padding: '13px 14px 12px',
             background: bTheme.bg,
             color: '#FFFFFF',
-            minHeight: 158,
+            minHeight: 124,
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            boxShadow: '0 12px 28px rgba(24, 33, 20, 0.16)',
+            boxShadow: '0 8px 20px rgba(12, 74, 110, 0.14)',
             border: '1px solid rgba(255, 255, 255, 0.22)',
           }}
         >
@@ -607,8 +607,8 @@ export function HomeScreen({
               position: 'absolute',
               top: -34,
               right: -24,
-              width: 130,
-              height: 130,
+              width: 110,
+              height: 110,
               borderRadius: 999,
               background: bTheme.orb1,
               filter: 'blur(4px)',
@@ -621,8 +621,8 @@ export function HomeScreen({
               position: 'absolute',
               bottom: -42,
               left: 40,
-              width: 110,
-              height: 110,
+              width: 90,
+              height: 90,
               borderRadius: 999,
               background: bTheme.orb2,
               pointerEvents: 'none',
@@ -633,14 +633,14 @@ export function HomeScreen({
             <span
               style={{
                 display: 'inline-block',
-                fontSize: 10,
+                fontSize: 9.5,
                 fontWeight: 800,
-                letterSpacing: '0.7px',
-                padding: '4px 10px',
+                letterSpacing: '0.6px',
+                padding: '3px 8px',
                 borderRadius: 99,
                 background: bTheme.badgeBg,
                 color: bTheme.badgeText,
-                marginBottom: 8,
+                marginBottom: 6,
               }}
             >
               {currentBanner.badge[lang]}
@@ -648,9 +648,9 @@ export function HomeScreen({
             <h2
               style={{
                 margin: 0,
-                fontSize: 18,
+                fontSize: 15.5,
                 fontWeight: 800,
-                lineHeight: 1.24,
+                lineHeight: 1.2,
                 color: '#FFFFFF',
               }}
             >
@@ -658,10 +658,14 @@ export function HomeScreen({
             </h2>
             <p
               style={{
-                margin: '6px 0 0',
-                fontSize: 12.5,
-                lineHeight: 1.4,
+                margin: '4px 0 0',
+                fontSize: 11.5,
+                lineHeight: 1.35,
                 color: 'rgba(255, 255, 255, 0.9)',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
               }}
             >
               {currentBanner.subtitle[lang]}
@@ -672,7 +676,7 @@ export function HomeScreen({
             style={{
               position: 'relative',
               zIndex: 1,
-              marginTop: 14,
+              marginTop: 10,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -682,32 +686,32 @@ export function HomeScreen({
               type="button"
               onClick={() => handleBannerAction(currentBanner.action)}
               style={{
-                minHeight: 38,
-                padding: '6px 14px',
-                borderRadius: 12,
+                minHeight: 32,
+                padding: '4px 12px',
+                borderRadius: 10,
                 border: '1px solid rgba(255, 255, 255, 0.65)',
                 background: 'rgba(255, 255, 255, 0.94)',
-                color: '#182114',
+                color: '#0F2334',
                 fontWeight: 800,
-                fontSize: 12.5,
+                fontSize: 11.5,
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 4,
+                gap: 3,
                 cursor: 'pointer',
               }}
             >
               {currentBanner.cta[lang]}
-              <ChevronRight size={15} />
+              <ChevronRight size={14} />
             </button>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
               <button
                 type="button"
                 aria-label="Previous offer slide"
                 onClick={() => setSlideIdx((prev) => (prev - 1 + BANNERS.length) % BANNERS.length)}
                 style={{
-                  width: 34,
-                  height: 34,
+                  width: 28,
+                  height: 28,
                   borderRadius: 99,
                   border: '1px solid rgba(255,255,255,0.38)',
                   background: 'rgba(255,255,255,0.16)',
@@ -718,15 +722,15 @@ export function HomeScreen({
                   cursor: 'pointer',
                 }}
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={14} />
               </button>
               <button
                 type="button"
                 aria-label="Next offer slide"
                 onClick={() => setSlideIdx((prev) => (prev + 1) % BANNERS.length)}
                 style={{
-                  width: 34,
-                  height: 34,
+                  width: 28,
+                  height: 28,
                   borderRadius: 99,
                   border: '1px solid rgba(255,255,255,0.38)',
                   background: 'rgba(255,255,255,0.16)',
@@ -737,7 +741,7 @@ export function HomeScreen({
                   cursor: 'pointer',
                 }}
               >
-                <ChevronRight size={16} />
+                <ChevronRight size={14} />
               </button>
             </div>
           </div>
