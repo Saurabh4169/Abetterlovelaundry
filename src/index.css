@@ -41,11 +41,23 @@ html,
 body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  overflow-x: hidden;
   font-family: var(--font-sans);
-  background: #E4ECE0;
+  background: var(--td-bg);
   color: var(--td-text);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 button,
@@ -189,6 +201,7 @@ textarea {
   .phone-frame {
     width: 100%;
     height: 100dvh;
+    min-height: 100svh;
     padding: 0;
     border-radius: 0;
     background: transparent;
@@ -203,10 +216,32 @@ textarea {
 
   .app-shell {
     border-radius: 0;
+    min-height: 0;
   }
 
   .app-main {
     padding: 12px 12px 24px;
+  }
+}
+
+/* Extra-small phones (320px - 360px) */
+@media (max-width: 360px) {
+  .app-main {
+    padding: 10px 10px 22px;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+}
+
+/* Prevent iOS Safari zoom on input focus while keeping inputs sleek */
+@media (max-width: 520px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
   }
 }
 
@@ -231,7 +266,7 @@ textarea:focus-visible {
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #edf1e6 25%, #f7f9f2 50%, #edf1e6 75%);
+  background: linear-gradient(90deg, #e5eff7 25%, #f3f8fc 50%, #e5eff7 75%);
   background-size: 600px 100%;
   animation: shimmer 1.25s infinite linear;
   border-radius: 12px;
@@ -370,12 +405,13 @@ textarea:focus-visible {
 
 .sheet-panel {
   width: 100%;
-  max-height: 85%;
+  max-height: 88%;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: #FFFFFF;
   border-radius: 24px 24px 0 0;
-  padding: 18px 16px 26px;
-  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.16);
+  padding: 18px 16px max(24px, env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 34px rgba(12, 42, 66, 0.18);
   animation: slideUp 0.2s ease-out;
 }
 
@@ -441,19 +477,19 @@ textarea:focus-visible {
 /* Floating Toast contained inside phone shell */
 .toast-banner {
   position: absolute;
-  top: 68px;
+  top: max(62px, calc(env(safe-area-inset-top) + 56px));
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 24px);
   z-index: 80;
-  background: #1C2717;
+  background: #0C2A42;
   color: #FFFFFF;
   border-radius: 14px;
   padding: 11px 14px;
   display: flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 12px 28px rgba(12, 42, 66, 0.26);
   font-size: 13px;
   font-weight: 500;
   animation: fadeSlideDown 0.2s ease-out;

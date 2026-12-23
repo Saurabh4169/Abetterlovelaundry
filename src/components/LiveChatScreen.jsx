@@ -93,10 +93,10 @@ export function LiveChatScreen({
       <header
         style={{
           flexShrink: 0,
-          height: 54,
+          minHeight: 54,
           background: '#FFFFFF',
           borderBottom: '1px solid #E2E8F0',
-          padding: '0 10px',
+          padding: 'env(safe-area-inset-top) 10px 0',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -298,7 +298,7 @@ export function LiveChatScreen({
           flexShrink: 0,
           background: '#FFFFFF',
           borderTop: '1px solid #E2E8F0',
-          padding: '9px 12px 14px',
+          padding: '9px 12px max(14px, env(safe-area-inset-bottom))',
           display: 'flex',
           flexDirection: 'column',
           gap: 8,

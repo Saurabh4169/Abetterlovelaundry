@@ -15,10 +15,10 @@ export function TopBar({
         style={{
           flexShrink: 0,
           zIndex: 40,
-          height: 54,
+          minHeight: 54,
           background: '#FFFFFF',
           borderBottom: '1px solid #E2E8F0',
-          padding: '0 10px',
+          padding: 'env(safe-area-inset-top) 10px 0',
           display: 'grid',
           gridTemplateColumns: '40px 1fr 40px',
           alignItems: 'center',
@@ -73,10 +73,10 @@ export function TopBar({
       style={{
         flexShrink: 0,
         zIndex: 40,
-        height: 54,
+        minHeight: 54,
         background: '#FFFFFF',
         borderBottom: '1px solid #E2E8F0',
-        padding: '0 12px',
+        padding: 'env(safe-area-inset-top) 12px 0',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -95,6 +95,8 @@ export function TopBar({
           display: 'flex',
           alignItems: 'center',
           height: 38,
+          minWidth: 0,
+          overflow: 'hidden',
         }}
       >
         <TumbledryLogo size="sm" />

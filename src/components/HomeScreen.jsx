@@ -341,11 +341,11 @@ export function HomeScreen({
             position: 'relative',
             zIndex: 3,
             marginTop: -26,
-            borderRadius: '28px 28px 22px 22px',
-            background: 'linear-gradient(180deg, #FFFFFF 0%, #F2F9FE 100%)',
-            padding: '18px 14px 16px',
-            boxShadow: '0 -6px 24px rgba(24, 33, 20, 0.08), 0 8px 24px rgba(24, 33, 20, 0.05)',
-            borderBottom: '1px solid var(--td-border)',
+            borderRadius: '28px 28px 0 0',
+            background: 'linear-gradient(180deg, #FFFFFF 0%, #F2F8FC 100%)',
+            padding: '18px 14px 12px',
+            boxShadow: '0 -6px 24px rgba(12, 42, 66, 0.08)',
+            borderBottom: 'none',
           }}
         >
           <div
@@ -778,13 +778,13 @@ export function HomeScreen({
         </div>
       </section>
 
-      {/* 4 Cards Grid (2 cards per row): Row 1 = Before/After Results, Row 2 = Rate Card & Membership */}
+      {/* Results & Quick Links — Clean Cohesive Grid */}
       <section aria-label="Results and Quick Highlights" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 2px' }}>
-          <h2 style={{ margin: 0, fontSize: 15.5, fontWeight: 800, color: '#0F2334' }}>
-            {lang === 'hi' ? 'परिणाम और ऑफ़र' : 'Real Results'}
+          <h2 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: '#0F2334' }}>
+            {lang === 'hi' ? 'परिणाम' : 'Real Results'}
           </h2>
-          <span style={{ fontSize: 11, fontWeight: 700, color: '#0284C7' }}>
+          <span style={{ fontSize: 11, fontWeight: 600, color: '#64748B' }}>
             {lang === 'hi' ? 'वॉश व आयरनिंग' : 'Wash & Ironing'}
           </span>
         </div>
@@ -798,23 +798,24 @@ export function HomeScreen({
               onSchedulePickup('dry-clean');
             }}
             style={{
-              ...glassCardStyle,
-              padding: 9,
+              background: '#FFFFFF',
+              border: '1px solid #E2ECF5',
+              borderRadius: 16,
+              padding: 7,
               textAlign: 'left',
               cursor: 'pointer',
               display: 'flex',
               flexDirection: 'column',
-              gap: 8,
-              border: '1px solid rgba(14, 165, 233, 0.25)',
-              background: '#FFFFFF',
+              gap: 7,
+              boxShadow: '0 3px 12px rgba(12, 74, 110, 0.04)',
             }}
           >
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                height: 108,
-                borderRadius: 14,
+                height: 102,
+                borderRadius: 11,
                 overflow: 'hidden',
                 background: '#EEF5FA',
               }}
@@ -833,21 +834,19 @@ export function HomeScreen({
                   left: '50%',
                   width: 1.5,
                   background: 'rgba(255, 255, 255, 0.9)',
-                  boxShadow: '0 0 6px rgba(0,0,0,0.25)',
                 }}
               />
               <span
                 style={{
                   position: 'absolute',
-                  top: 6,
-                  left: 6,
-                  fontSize: 9,
+                  top: 5,
+                  left: 5,
+                  fontSize: 8.5,
                   fontWeight: 800,
-                  padding: '2px 6px',
+                  padding: '2px 5px',
                   borderRadius: 99,
                   background: 'rgba(12, 42, 66, 0.78)',
                   color: '#FFFFFF',
-                  letterSpacing: '0.4px',
                 }}
               >
                 BEFORE
@@ -855,42 +854,30 @@ export function HomeScreen({
               <span
                 style={{
                   position: 'absolute',
-                  top: 6,
-                  right: 6,
-                  fontSize: 9,
+                  top: 5,
+                  right: 5,
+                  fontSize: 8.5,
                   fontWeight: 800,
-                  padding: '2px 6px',
+                  padding: '2px 5px',
                   borderRadius: 99,
                   background: '#0284C7',
                   color: '#FFFFFF',
-                  letterSpacing: '0.4px',
                 }}
               >
                 AFTER
               </span>
             </div>
 
-            <div style={{ padding: '0 2px' }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: '#0F2334', lineHeight: 1.25 }}>
-                {lang === 'hi' ? 'शर्ट ड्राई क्लीन' : 'Crisp Stain Care'}
+            <div style={{ padding: '0 3px 2px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
+              <div>
+                <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0F2334', lineHeight: 1.2 }}>
+                  Stain Care
+                </div>
+                <div style={{ fontSize: 10.5, color: '#64748B', marginTop: 1 }}>
+                  Dry Clean
+                </div>
               </div>
-              <div style={{ fontSize: 11, color: '#64748B', marginTop: 2, lineHeight: 1.3 }}>
-                {lang === 'hi' ? 'शर्ट और सूट ड्राई क्लीन' : 'Collar & coffee marks'}
-              </div>
-              <div
-                style={{
-                  marginTop: 6,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 3,
-                  fontSize: 11,
-                  fontWeight: 800,
-                  color: '#0284C7',
-                }}
-              >
-                <span>Dry Clean</span>
-                <ArrowUpRight size={13} />
-              </div>
+              <ArrowUpRight size={14} color="#0284C7" style={{ flexShrink: 0 }} />
             </div>
           </button>
 
@@ -902,23 +889,24 @@ export function HomeScreen({
               onSchedulePickup('shoe-cleaning');
             }}
             style={{
-              ...glassCardStyle,
-              padding: 9,
+              background: '#FFFFFF',
+              border: '1px solid #E2ECF5',
+              borderRadius: 16,
+              padding: 7,
               textAlign: 'left',
               cursor: 'pointer',
               display: 'flex',
               flexDirection: 'column',
-              gap: 8,
-              border: '1px solid rgba(236, 72, 153, 0.25)',
-              background: '#FFFFFF',
+              gap: 7,
+              boxShadow: '0 3px 12px rgba(12, 74, 110, 0.04)',
             }}
           >
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                height: 108,
-                borderRadius: 14,
+                height: 102,
+                borderRadius: 11,
                 overflow: 'hidden',
                 background: '#F5EEF3',
               }}
@@ -937,21 +925,19 @@ export function HomeScreen({
                   left: '50%',
                   width: 1.5,
                   background: 'rgba(255, 255, 255, 0.9)',
-                  boxShadow: '0 0 6px rgba(0,0,0,0.25)',
                 }}
               />
               <span
                 style={{
                   position: 'absolute',
-                  top: 6,
-                  left: 6,
-                  fontSize: 9,
+                  top: 5,
+                  left: 5,
+                  fontSize: 8.5,
                   fontWeight: 800,
-                  padding: '2px 6px',
+                  padding: '2px 5px',
                   borderRadius: 99,
                   background: 'rgba(12, 42, 66, 0.78)',
                   color: '#FFFFFF',
-                  letterSpacing: '0.4px',
                 }}
               >
                 BEFORE
@@ -959,266 +945,190 @@ export function HomeScreen({
               <span
                 style={{
                   position: 'absolute',
-                  top: 6,
-                  right: 6,
-                  fontSize: 9,
+                  top: 5,
+                  right: 5,
+                  fontSize: 8.5,
                   fontWeight: 800,
-                  padding: '2px 6px',
+                  padding: '2px 5px',
                   borderRadius: 99,
                   background: '#EC4899',
                   color: '#FFFFFF',
-                  letterSpacing: '0.4px',
                 }}
               >
                 AFTER
               </span>
             </div>
 
-            <div style={{ padding: '0 2px' }}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: '#0F2334', lineHeight: 1.25 }}>
-                {lang === 'hi' ? 'स्नीकर और शू स्पा' : 'Sneaker & Shoe Spa'}
+            <div style={{ padding: '0 3px 2px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
+              <div>
+                <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0F2334', lineHeight: 1.2 }}>
+                  Shoe Spa
+                </div>
+                <div style={{ fontSize: 10.5, color: '#64748B', marginTop: 1 }}>
+                  Shoe Care
+                </div>
               </div>
-              <div style={{ fontSize: 11, color: '#64748B', marginTop: 2, lineHeight: 1.3 }}>
-                {lang === 'hi' ? 'धूल व दाग से नया लुक' : 'Scuffs restored fresh'}
-              </div>
-              <div
-                style={{
-                  marginTop: 6,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 3,
-                  fontSize: 11,
-                  fontWeight: 800,
-                  color: '#BE185D',
-                }}
-              >
-                <span>Shoe Care</span>
-                <ArrowUpRight size={13} />
-              </div>
+              <ArrowUpRight size={14} color="#BE185D" style={{ flexShrink: 0 }} />
             </div>
           </button>
 
-          {/* Card 3: Price List & Estimator */}
+          {/* Compact Quick Action 1: Price List */}
           <button
             type="button"
             onClick={onOpenPriceList}
             style={{
-              ...glassCardStyle,
-              padding: 12,
+              background: '#FFFFFF',
+              border: '1px solid #E2ECF5',
+              borderRadius: 14,
+              padding: '10px 11px',
               textAlign: 'left',
               cursor: 'pointer',
               display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              gap: 10,
-              border: '1px solid rgba(14, 165, 233, 0.25)',
-              background: 'linear-gradient(145deg, #FFFFFF 0%, #F0F9FF 100%)',
+              alignItems: 'center',
+              gap: 9,
+              boxShadow: '0 2px 8px rgba(12, 74, 110, 0.03)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 11,
-                  background: 'linear-gradient(135deg, #38BDF8 0%, #0284C7 100%)',
-                  color: '#FFFFFF',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <ShoppingBag size={17} />
-              </div>
-              <span
-                style={{
-                  fontSize: 9.5,
-                  fontWeight: 800,
-                  padding: '2px 7px',
-                  borderRadius: 99,
-                  background: '#FFFFFF',
-                  border: '1px solid rgba(14, 165, 233, 0.35)',
-                  color: '#0369A1',
-                }}
-              >
-                RATES
-              </span>
+            <div
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: 9,
+                background: '#E0F2FE',
+                color: '#0284C7',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <ShoppingBag size={16} />
             </div>
-
-            <div>
-              <div style={{ fontSize: 13.5, fontWeight: 800, color: '#0F2334', lineHeight: 1.25 }}>
-                {lang === 'hi' ? 'रेट कार्ड व बैग' : 'Price List & Bag'}
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0F2334', lineHeight: 1.2 }}>
+                Price List
               </div>
-              <div style={{ fontSize: 11, color: '#64748B', marginTop: 2, lineHeight: 1.35 }}>
-                {cartCount > 0
-                  ? `${cartCount} items · $${cartTotal}`
-                  : 'Browse items & build bag'}
+              <div style={{ fontSize: 10.5, color: '#64748B', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {cartCount > 0 ? `${cartCount} · $${cartTotal}` : 'View rates'}
               </div>
             </div>
           </button>
 
-          {/* Card 4: Membership */}
+          {/* Compact Quick Action 2: Membership */}
           <button
             type="button"
             onClick={onOpenSubscribe}
             style={{
-              ...glassCardStyle,
-              padding: 12,
+              background: '#FFFFFF',
+              border: '1px solid #E2ECF5',
+              borderRadius: 14,
+              padding: '10px 11px',
               textAlign: 'left',
               cursor: 'pointer',
               display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              gap: 10,
-              border: '1px solid rgba(236, 72, 153, 0.25)',
-              background: 'linear-gradient(145deg, #FFFFFF 0%, #FDF2F8 100%)',
+              alignItems: 'center',
+              gap: 9,
+              boxShadow: '0 2px 8px rgba(12, 74, 110, 0.03)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 11,
-                  background: 'linear-gradient(135deg, #F472B6 0%, #BE185D 100%)',
-                  color: '#FFFFFF',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <Crown size={17} />
-              </div>
-              <span
-                style={{
-                  fontSize: 9.5,
-                  fontWeight: 800,
-                  padding: '2px 7px',
-                  borderRadius: 99,
-                  background: '#FFFFFF',
-                  border: '1px solid rgba(236, 72, 153, 0.35)',
-                  color: '#BE185D',
-                }}
-              >
-                10% OFF
-              </span>
+            <div
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: 9,
+                background: '#FCE7F3',
+                color: '#BE185D',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Crown size={16} />
             </div>
-
-            <div>
-              <div style={{ fontSize: 13.5, fontWeight: 800, color: '#0F2334', lineHeight: 1.25 }}>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0F2334', lineHeight: 1.2 }}>
                 Membership
               </div>
-              <div style={{ fontSize: 11, color: '#64748B', marginTop: 2, lineHeight: 1.35 }}>
-                {activeSubscription ? 'Active member pass' : 'Member-only savings'}
+              <div style={{ fontSize: 10.5, color: '#BE185D', fontWeight: 600, marginTop: 1 }}>
+                {activeSubscription ? 'Active' : '10% OFF'}
               </div>
             </div>
           </button>
         </div>
       </section>
 
-      {/* Boutique Local Service Contact Card */}
-      <section
+      {/* Clean App Footer (no card) */}
+      <footer
         aria-label="Abetterlovelaundry Contact Info"
         style={{
-          background: 'linear-gradient(135deg, #0C2A42 0%, #0C4A6E 100%)',
-          borderRadius: 20,
-          padding: '15px 15px 14px',
-          color: '#FFFFFF',
-          boxShadow: '0 10px 24px rgba(12, 42, 66, 0.18)',
+          marginTop: 6,
+          padding: '18px 8px 6px',
+          borderTop: '1px solid #D8E5F0',
           display: 'flex',
           flexDirection: 'column',
-          gap: 12,
+          alignItems: 'center',
+          gap: 10,
+          textAlign: 'center',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-            <img
-              src="/logo.png"
-              alt="Abetterlovelaundry"
-              style={{
-                width: 40,
-                height: 40,
-                borderRadius: 99,
-                objectFit: 'cover',
-                border: '1.5px solid rgba(255, 255, 255, 0.65)',
-                flexShrink: 0,
-              }}
-            />
-            <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.2 }}>
-                Abetterlovelaundry
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11, color: '#BAE6FD', marginTop: 2 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
-                  <MapPin size={11} /> St. Pete, FL
-                </span>
-                <span>·</span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
-                  <Clock size={11} /> 8 AM – 8 PM
-                </span>
-              </div>
-            </div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3 }}>
+          <div style={{ fontSize: 16, fontWeight: 800, letterSpacing: '-0.3px', color: '#0C4A6E' }}>
+            Abetter<span style={{ color: '#0EA5E9' }}>love</span>
+            <span style={{ color: '#EC4899' }}>laundry</span>
           </div>
-
-          <span
-            style={{
-              fontSize: 10,
-              fontWeight: 800,
-              padding: '3px 8px',
-              borderRadius: 99,
-              background: 'rgba(56, 189, 248, 0.2)',
-              color: '#7DD3FC',
-              border: '1px solid rgba(125, 211, 252, 0.35)',
-              whiteSpace: 'nowrap',
-              flexShrink: 0,
-            }}
-          >
-            24–48h Delivery
-          </span>
+          <div style={{ fontSize: 11.5, color: '#64748B', fontWeight: 500 }}>
+            Wash &amp; Ironing · Saint Petersburg, FL · 8 AM – 8 PM
+          </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
           <a
             href="tel:+17276012317"
             style={{
-              minHeight: 36,
-              borderRadius: 11,
-              background: '#FFFFFF',
-              color: '#0C4A6E',
-              textDecoration: 'none',
-              fontSize: 12,
-              fontWeight: 800,
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 6,
-            }}
-          >
-            <Phone size={14} color="#0284C7" />
-            Call Now
-          </a>
-          <a
-            href="mailto:Abetterlovelaundry@gmail.com"
-            style={{
-              minHeight: 36,
-              borderRadius: 11,
-              background: 'rgba(255, 255, 255, 0.14)',
-              border: '1px solid rgba(255, 255, 255, 0.28)',
-              color: '#FFFFFF',
+              height: 32,
+              padding: '0 13px',
+              borderRadius: 99,
+              border: '1px solid rgba(14, 165, 233, 0.3)',
+              background: '#F0F9FF',
+              color: '#0369A1',
               textDecoration: 'none',
               fontSize: 12,
               fontWeight: 700,
               display: 'inline-flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              gap: 6,
+              gap: 5,
             }}
           >
-            <Mail size={14} />
-            Email Us
+            <Phone size={12.5} />
+            +1 727-601-2317
+          </a>
+          <a
+            href="mailto:Abetterlovelaundry@gmail.com"
+            style={{
+              height: 32,
+              padding: '0 13px',
+              borderRadius: 99,
+              border: '1px solid #D8E5F0',
+              background: '#FFFFFF',
+              color: '#334155',
+              textDecoration: 'none',
+              fontSize: 12,
+              fontWeight: 700,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+            }}
+          >
+            <Mail size={12.5} />
+            Email
           </a>
         </div>
-      </section>
+
+        <div style={{ fontSize: 10.5, color: '#94A3B8', fontWeight: 500 }}>
+          © 2026 Abetterlovelaundry
+        </div>
+      </footer>
     </div>
   );
 }
