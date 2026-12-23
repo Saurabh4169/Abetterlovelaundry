@@ -62,12 +62,6 @@ export function OrdersScreen({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <h1 style={{ margin: 0, fontSize: 20, fontWeight: 800, color: 'var(--td-text)' }}>
-          {strings.ordersTitle}
-        </h1>
-      </div>
-
       {/* Pending / Completed Tabs */}
       <div
         role="tablist"

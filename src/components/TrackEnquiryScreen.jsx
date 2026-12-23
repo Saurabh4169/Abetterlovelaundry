@@ -116,62 +116,17 @@ export function TrackEnquiryScreen({
         />
       </div>
 
-      {/* Glass Header */}
-      <div
-        style={{
-          position: 'relative',
-          zIndex: 1,
-          background:
-            'linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 248, 214, 0.78) 100%)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: '1px solid rgba(151, 201, 29, 0.28)',
-          borderRadius: 22,
-          padding: '13px 14px',
-          boxShadow: '0 10px 26px rgba(34, 54, 14, 0.07)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 10,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-          <button
-            type="button"
-            onClick={onBack}
-            aria-label="Back to Profile"
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: 12,
-              border: '1px solid var(--td-border)',
-              background: '#FFFFFF',
-              color: 'var(--td-text)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              flexShrink: 0,
-            }}
-          >
-            <ArrowLeft size={18} />
-          </button>
-          <div style={{ minWidth: 0 }}>
-            <h1 style={{ margin: 0, fontSize: 17.5, fontWeight: 800, color: 'var(--td-text)' }}>
-              {lang === 'hi' ? 'पूछताछ ट्रैक करें' : 'Track Enquiry'}
-            </h1>
-          </div>
-        </div>
-
+      {/* New Enquiry Button Bar */}
+      <div style={{ position: 'relative', zIndex: 1, display: 'flex', justifyContent: 'flex-end' }}>
         <button
           type="button"
           onClick={() => setNewModalOpen(true)}
           style={{
             minHeight: 38,
-            padding: '0 12px',
+            padding: '0 14px',
             borderRadius: 12,
             border: 'none',
-            background: 'linear-gradient(135deg, #97C91D 0%, #63960D 100%)',
+            background: 'linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%)',
             color: '#FFFFFF',
             fontSize: 12.5,
             fontWeight: 800,
@@ -179,13 +134,13 @@ export function TrackEnquiryScreen({
             alignItems: 'center',
             gap: 4,
             cursor: 'pointer',
-            boxShadow: '0 6px 14px rgba(99, 150, 13, 0.25)',
+            boxShadow: '0 6px 14px rgba(3, 105, 161, 0.25)',
             whiteSpace: 'nowrap',
             flexShrink: 0,
           }}
         >
           <Plus size={15} />
-          <span>New</span>
+          <span>New Enquiry</span>
         </button>
       </div>
 

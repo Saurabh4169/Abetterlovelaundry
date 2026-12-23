@@ -1,8 +1,10 @@
 import { Home, Package, ClipboardList, Store, User } from 'lucide-react';
 
 /**
- * Single Floating White Pill Bottom Navigation Bar
- * in Abetterlovelaundry's clean white / sky-blue / pink palette.
+ * Exact Instagram-style docked bottom navigation bar:
+ * - Flush white bar with hairline top border
+ * - Clean icon-only layout (no floating pill, no text labels)
+ * - Active tab in bold sky-blue (#0284C7); inactive in crisp dark slate (#1E293B)
  */
 export function BottomNavBar({ activeTab, onSelectTab, pendingOrdersCount, strings }) {
   const items = [
@@ -17,29 +19,21 @@ export function BottomNavBar({ activeTab, onSelectTab, pendingOrdersCount, strin
     <nav
       aria-label="Primary Bottom Navigation"
       style={{
-        position: 'absolute',
-        bottom: 14,
-        left: '50%',
-        transform: 'translateX(-50%)',
-        width: 'calc(100% - 20px)',
+        flexShrink: 0,
         zIndex: 50,
-        background: 'rgba(255, 255, 255, 0.96)',
-        backdropFilter: 'blur(14px)',
-        WebkitBackdropFilter: 'blur(14px)',
-        borderRadius: 999,
-        padding: '6px 7px',
+        width: '100%',
+        background: '#FFFFFF',
+        borderTop: '1px solid #E2E8F0',
+        padding: '6px 4px 12px',
         display: 'grid',
         gridTemplateColumns: 'repeat(5, 1fr)',
         alignItems: 'center',
-        gap: 3,
-        boxShadow: '0 12px 30px rgba(12, 74, 110, 0.14), 0 2px 8px rgba(12, 74, 110, 0.06)',
-        border: '1px solid rgba(14, 165, 233, 0.18)',
       }}
     >
       {items.map((item) => {
         const isActive = activeTab === item.id;
         const IconComponent = item.icon;
-        const contentColor = isActive ? '#FFFFFF' : '#334155';
+        const iconColor = isActive ? '#0284C7' : '#1E293B';
 
         return (
           <button
@@ -48,53 +42,40 @@ export function BottomNavBar({ activeTab, onSelectTab, pendingOrdersCount, strin
             onClick={() => onSelectTab(item.id)}
             aria-label={item.label}
             aria-current={isActive ? 'page' : undefined}
+            title={item.label}
             style={{
               position: 'relative',
-              minHeight: 54,
+              height: 40,
               border: 'none',
-              borderRadius: 999,
-              background: isActive
-                ? 'linear-gradient(135deg, #38BDF8 0%, #0284C7 100%)'
-                : 'transparent',
-              boxShadow: isActive ? '0 5px 14px rgba(2, 132, 199, 0.34)' : 'none',
-              color: contentColor,
-              display: 'flex',
-              flexDirection: 'column',
+              background: 'transparent',
+              color: iconColor,
+              display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: 3,
-              padding: '6px 2px',
+              padding: 0,
               cursor: 'pointer',
-              transition: 'background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease',
             }}
           >
-            <IconComponent size={19} strokeWidth={isActive ? 2.3 : 1.9} color={contentColor} />
-
-            <span
-              style={{
-                fontSize: 10.5,
-                fontWeight: isActive ? 700 : 600,
-                lineHeight: 1.1,
-                letterSpacing: '-0.1px',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {item.label}
-            </span>
+            <IconComponent
+              size={24}
+              strokeWidth={isActive ? 2.5 : 1.75}
+              color={iconColor}
+            />
 
             {item.badge > 0 && (
               <span
                 style={{
                   position: 'absolute',
-                  top: 5,
-                  right: 11,
-                  minWidth: 17,
-                  height: 17,
+                  top: 3,
+                  left: '50%',
+                  transform: 'translateX(4px)',
+                  minWidth: 15,
+                  height: 15,
                   padding: '0 4px',
                   borderRadius: 999,
                   background: '#EC4899',
                   color: '#FFFFFF',
-                  fontSize: 10,
+                  fontSize: 9.5,
                   fontWeight: 800,
                   display: 'inline-flex',
                   alignItems: 'center',

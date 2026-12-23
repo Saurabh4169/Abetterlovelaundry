@@ -91,42 +91,15 @@ export function PriceListScreen({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      {/* Sub-header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button
-            type="button"
-            onClick={onBack}
-            aria-label="Back to Home"
-            style={{
-              width: 44,
-              height: 44,
-              borderRadius: 12,
-              border: '1px solid var(--td-border)',
-              background: '#FFFFFF',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-            }}
-          >
-            <ArrowLeft size={19} />
-          </button>
-          <div>
-            <h1 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: 'var(--td-text)' }}>
-              {strings.priceList}
-            </h1>
-          </div>
-        </div>
-
-        {/* Tumble Bag (Cart) Trigger Button */}
+      {/* Active Location + Laundry Bag Action Row */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
         <button
           type="button"
           onClick={() => setBagOpen(true)}
-          aria-label={`Open Tumble Bag with ${totalCount} items`}
+          aria-label={`Open Laundry Bag with ${totalCount} items`}
           style={{
             position: 'relative',
-            minHeight: 40,
+            minHeight: 38,
             padding: '0 12px',
             borderRadius: 12,
             border: totalCount > 0 ? '1.5px solid var(--td-lime-dark)' : '1px solid var(--td-border)',
@@ -141,7 +114,7 @@ export function PriceListScreen({
             flexShrink: 0,
           }}
         >
-          <ShoppingBag size={16} color={totalCount > 0 ? '#3F6212' : '#475544'} />
+          <ShoppingBag size={16} color={totalCount > 0 ? '#0369A1' : '#435A6E'} />
           <span>{lang === 'hi' ? 'लॉन्ड्री बैग' : 'Laundry Bag'}</span>
           {totalCount > 0 && (
             <span
@@ -150,7 +123,7 @@ export function PriceListScreen({
                 height: 18,
                 padding: '0 5px',
                 borderRadius: 99,
-                background: '#3F6212',
+                background: '#0369A1',
                 color: '#FFFFFF',
                 fontSize: 10.5,
                 fontWeight: 800,

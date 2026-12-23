@@ -172,7 +172,7 @@ textarea {
 }
 
 .app-main {
-  padding: 12px 14px 128px;
+  padding: 12px 14px 28px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -206,7 +206,7 @@ textarea {
   }
 
   .app-main {
-    padding: 12px 12px 120px;
+    padding: 12px 12px 24px;
   }
 }
 

@@ -1,11 +1,73 @@
-import { Bell } from 'lucide-react';
+import { Bell, ChevronLeft } from 'lucide-react';
 import { TumbledryLogo } from './BrandAssets';
 
 export function TopBar({
-  unreadCount,
+  pageTitle = null,
+  onBack = null,
+  unreadCount = 0,
   onOpenNotifications,
   onLogoClick,
 }) {
+  // Minimal centered header for all screens other than Home (Hive Tennis reference style)
+  if (pageTitle) {
+    return (
+      <header
+        style={{
+          flexShrink: 0,
+          zIndex: 40,
+          background: 'rgba(255, 255, 255, 0.98)',
+          borderBottom: '1px solid rgba(185, 212, 232, 0.55)',
+          padding: '8px 12px',
+          minHeight: 54,
+          display: 'grid',
+          gridTemplateColumns: '44px 1fr 44px',
+          alignItems: 'center',
+        }}
+      >
+        <button
+          type="button"
+          onClick={onBack}
+          aria-label="Go back"
+          style={{
+            width: 40,
+            height: 40,
+            background: 'transparent',
+            border: 'none',
+            borderRadius: 12,
+            color: '#0F2334',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer',
+            padding: 0,
+          }}
+        >
+          <ChevronLeft size={23} strokeWidth={2.4} />
+        </button>
+
+        <h1
+          style={{
+            margin: 0,
+            textAlign: 'center',
+            fontSize: 15,
+            fontWeight: 800,
+            letterSpacing: '1.2px',
+            textTransform: 'uppercase',
+            color: '#0F2334',
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          }}
+        >
+          {pageTitle}
+        </h1>
+
+        <div aria-hidden="true" />
+      </header>
+    );
+  }
+
+  // Home TopBar: Logo + Notification Bell
   return (
     <header
       style={{
@@ -37,7 +99,6 @@ export function TopBar({
         <TumbledryLogo size="md" />
       </button>
 
-      {/* TopBar action: Notification Bell */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <button
           type="button"

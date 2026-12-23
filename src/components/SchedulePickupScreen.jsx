@@ -234,31 +234,6 @@ export function SchedulePickupScreen({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <button
-          type="button"
-          onClick={onBack}
-          aria-label="Back"
-          style={{
-            width: 44,
-            height: 44,
-            borderRadius: 12,
-            border: '1px solid var(--td-border)',
-            background: '#FFFFFF',
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-          }}
-        >
-          <ArrowLeft size={19} />
-        </button>
-        <div>
-          <h1 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>{strings.schedulePickup}</h1>
-        </div>
-      </div>
-
       {/* Service Selection — dynamically shows all services in Tumble Bag */}
       <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>

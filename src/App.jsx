@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bell, Check, CheckCheck, LocateFixed, MapPin, MessageCircle, Wifi, X } from 'lucide-react';
+import { Bell, Check, CheckCheck, LocateFixed, MapPin, MessageCircle, X } from 'lucide-react';
 import {
   INITIAL_ADDRESSES,
   INITIAL_ORDERS,
@@ -581,6 +581,30 @@ export function App() {
     }
   };
 
+  const subPageTitle = (() => {
+    if (subView === 'prices') return 'Price List';
+    if (subView === 'schedule') return 'Schedule Pickup';
+    if (subView === 'trackEnquiry') return 'Track Enquiry';
+    if (activeTab === 'packages') return 'Packages';
+    if (activeTab === 'orders') return 'Orders';
+    if (activeTab === 'stores') return 'Locations';
+    if (activeTab === 'profile') return 'Profile';
+    return null;
+  })();
+
+  const handleSubPageBack = () => {
+    if (subView === 'trackEnquiry') {
+      setSubView(null);
+      setActiveTab('profile');
+      return;
+    }
+    if (subView) {
+      setSubView(null);
+      return;
+    }
+    handleSelectBottomTab('home');
+  };
+
   return (
     <div className="app-viewport">
       <div className="phone-frame">
@@ -589,31 +613,6 @@ export function App() {
         <span className="phone-side-btn power" aria-hidden="true" />
 
         <div className="app-shell">
-          {/* Simulated Phone Status Bar & Dynamic Island (hidden on actual mobile <=520px) */}
-          <div className="phone-status-bar" aria-hidden="true">
-            <span>9:41</span>
-            <div className="phone-dynamic-island">
-              <span className="phone-camera-dot" />
-            </div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-              <span style={{ fontSize: 10.5, fontWeight: 800 }}>5G</span>
-              <Wifi size={12} strokeWidth={2.4} />
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  width: 20,
-                  height: 10,
-                  borderRadius: 3,
-                  border: '1.5px solid #182114',
-                  padding: 1,
-                }}
-              >
-                <span style={{ width: '80%', height: '100%', background: '#182114', borderRadius: 1 }} />
-              </span>
-            </div>
-          </div>
-
           {showWelcome ? (
             <WelcomeScreen
               onLoginSuccess={(email) => {
@@ -641,11 +640,15 @@ export function App() {
             />
           ) : (
             <>
-              <TopBar
-                unreadCount={unreadCount}
-                onOpenNotifications={() => setNotifDrawerOpen(true)}
-                onLogoClick={() => handleSelectBottomTab('home')}
-              />
+              {subView !== 'liveChat' && (
+                <TopBar
+                  pageTitle={subPageTitle}
+                  onBack={handleSubPageBack}
+                  unreadCount={unreadCount}
+                  onOpenNotifications={() => setNotifDrawerOpen(true)}
+                  onLogoClick={() => handleSelectBottomTab('home')}
+                />
+              )}
 
               {subView === 'liveChat' ? (
                 <LiveChatScreen
