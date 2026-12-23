@@ -480,7 +480,10 @@ export function App() {
               setSubView('schedule');
               showToast(`Selected store: ${st.name}`);
             }}
-            onWhatsApp={(st) => setWhatsAppStore(st)}
+            onOpenLiveChat={() => {
+              setSubView('liveChat');
+              scrollToTop();
+            }}
             onCallStore={(st) => showToast(`Calling ${st.name} (${st.phone})...`)}
           />
         );
@@ -602,7 +605,7 @@ export function App() {
     if (subView === 'trackEnquiry') return 'Track Enquiry';
     if (activeTab === 'packages') return 'Membership';
     if (activeTab === 'orders') return 'Orders';
-    if (activeTab === 'stores') return 'Our Store';
+    if (activeTab === 'stores') return 'Locations';
     if (activeTab === 'profile') return 'Profile';
     return null;
   })();
