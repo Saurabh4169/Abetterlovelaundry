@@ -19,6 +19,7 @@ import { ProfileScreen } from './components/ProfileScreen';
 import { LiveChatScreen } from './components/LiveChatScreen';
 import { TrackEnquiryScreen } from './components/TrackEnquiryScreen';
 import { WelcomeScreen } from './components/WelcomeScreen';
+import { ResultsScreen } from './components/ResultsScreen';
 
 export function App() {
   const [showWelcome, setShowWelcome] = useState(true);
@@ -27,8 +28,9 @@ export function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [previousTab, setPreviousTab] = useState('home');
   const [openedProfileFromHeader, setOpenedProfileFromHeader] = useState(false);
-  // subView: null | 'prices' | 'schedule' | 'liveChat' | 'trackEnquiry'
+  // subView: null | 'prices' | 'schedule' | 'liveChat' | 'trackEnquiry' | 'results'
   const [subView, setSubView] = useState(null);
+  const [resultsFilter, setResultsFilter] = useState('all');
   const [packagesInitialTab, setPackagesInitialTab] = useState('buy');
 
   const [isHomeLoading, setIsHomeLoading] = useState(true);
@@ -323,6 +325,19 @@ export function App() {
   const userInitial = (profile.name || 'S').trim().charAt(0).toUpperCase();
 
   const renderMainContent = () => {
+    if (subView === 'results') {
+      return (
+        <ResultsScreen
+          initialFilter={resultsFilter}
+          onBookService={(svcId) => {
+            setSelectedServiceId(svcId);
+            setSubView('prices');
+            scrollToTop();
+          }}
+        />
+      );
+    }
+
     if (subView === 'prices') {
       return (
         <PriceListScreen
@@ -440,6 +455,11 @@ export function App() {
             onOpenSubscribe={() => {
               setPackagesInitialTab('subscribe');
               setActiveTab('packages');
+            }}
+            onOpenResults={(filter = 'all') => {
+              setResultsFilter(filter);
+              setSubView('results');
+              scrollToTop();
             }}
             cartCount={cartCount}
             cartTotal={cartTotal}
@@ -600,6 +620,7 @@ export function App() {
   };
 
   const subPageTitle = (() => {
+    if (subView === 'results') return 'Real Results';
     if (subView === 'prices') return 'Price List';
     if (subView === 'schedule') return 'Schedule Pickup';
     if (subView === 'trackEnquiry') return 'Track Enquiry';

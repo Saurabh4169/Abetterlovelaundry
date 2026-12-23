@@ -39,6 +39,7 @@ export function HomeScreen({
   onSchedulePickup,
   onOpenPriceList,
   onOpenSubscribe,
+  onOpenResults,
   cartCount,
   cartTotal,
   isFirstOrderEligible,
@@ -793,10 +794,7 @@ export function HomeScreen({
           {/* Card 1: Before / After Shirt Stain Removal */}
           <button
             type="button"
-            onClick={() => {
-              onSelectService('dry-clean');
-              onSchedulePickup('dry-clean');
-            }}
+            onClick={() => onOpenResults?.('stain')}
             style={{
               background: '#FFFFFF',
               border: '1px solid #E2ECF5',
@@ -884,10 +882,7 @@ export function HomeScreen({
           {/* Card 2: Before / After Sneaker Spa */}
           <button
             type="button"
-            onClick={() => {
-              onSelectService('shoe-cleaning');
-              onSchedulePickup('shoe-cleaning');
-            }}
+            onClick={() => onOpenResults?.('shoe')}
             style={{
               background: '#FFFFFF',
               border: '1px solid #E2ECF5',
